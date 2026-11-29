@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachbrücke by Gökhan Çakıroğlu – YouTube ile Almanca</title>
+<meta name="description" content="Ücretsiz Chrome eklentisi: YouTube'da Almanca + Türkçe çift altyazı, kelimeye tıklayınca anlam, artikel renkleri, Türkçe dilbilgisi notları, dikte ve kelime tekrarı.">
+<style>
+  :root {
+    --bg: #f6f5f1; --surface: #ffffff; --fg: #1d1d1b; --muted: #62625c; --line: #e2e0d8;
+    --accent: #b37400; --accent-soft: #fdf1d6; --accent-fg: #ffffff; --link: #0b5cad;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141412; --surface: #1f1f1c; --fg: #ecebe6; --muted: #a3a29a; --line: #34332d;
+      --accent: #ffc94d; --accent-soft: #3a2f12; --accent-fg: #1d1d1b; --link: #8ab4f8;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--fg); font: 17px/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--link); }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 6px; }
+  h1 small { display: block; font-size: 18px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+  h2 { font-size: 21px; margin: 34px 0 10px; }
+  .lead { font-size: 19px; margin: 14px 0 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 22px; }
+  .download { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px;
+    padding: 14px 24px; border-radius: 12px; text-decoration: none; }
+  .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 600; font-size: 16px; padding: 12px 18px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  ul.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 0; }
+  ul.features li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  ul.features b { display: block; }
+  ol.steps li { margin: 8px 0; }
+  code { background: var(--accent-soft); border-radius: 6px; padding: 0 5px; font-size: 15px; }
+  footer { margin-top: 44px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sprachbrücke<small>by Gökhan Çakıroğlu · YouTube ile Almanca</small></h1>
+  <p class="lead">YouTube videolarında Almanca ve Türkçe altyazıyı alt alta gösteren, kelimeye tıklayınca o cümledeki anlamını açan ücretsiz Chrome eklentisi.
+    Hesap yok, ücret yok, reklam yok.</p>
+
+  <section class="card">
+    <div class="download">
+      <a id="dl" class="btn" href="Sprachbruecke-5.0.0.zip" download>⬇ İndir · sürüm <span id="ver">5.0.0</span></a>
+      <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
+    </div>
+    <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
+  </section>
+
+  <h2>Neler yapar?</h2>
+  <ul class="features">
+    <li><b>Çift altyazı</b>Almanca ve Türkçe alt alta; fare altyazıya gelince video durur.</li>
+    <li><b>Kelimeye tıkla</b>O cümledeki anlamı, artikeli, çekimi, örnek cümleler ve seviyesi (≈A1 … ≈C1).</li>
+    <li><b>Artikel renkleri</b>İsimlerin önünde renkli nokta: mavi der, kırmızı die, yeşil das.</li>
+    <li><b>Türkçe dilbilgisi notları</b>Perfekt, yan cümle, modal fiil, edat + hal Türkçeyle karşılaştırılarak.</li>
+    <li><b>Dinleme, dikte, gölgeleme</b>Altyazıyı bulanıklaştır, duyduğunu yaz, cümleyi söyle ve kontrol et.</li>
+    <li><b>Kelime tekrarı</b>Kaydettiğin kelimeler kartlarla, video karesiyle; günlük hatırlatma ve telefonda tekrar.</li>
+    <li><b>Deyimler ve kısa test</b>Yaygın deyimler işaretlenir; video bitince o videodan 5 soru.</li>
+    <li><b>Web'de okuma modu</b>Almanca bir haberde kelimeye çift tıklayınca anlamı.</li>
+  </ul>
+
+  <h2>Nasıl kurulur?</h2>
+  <ol class="steps">
+    <li>Yukarıdaki <b>İndir</b> düğmesiyle zip dosyasını indirin ve <b>"Tümünü ayıkla"</b> ile açın. Klasörü kalıcı bir yere koyun (örn. Belgeler) ve sonra silmeyin.</li>
+    <li>Chrome'da adres çubuğuna <code>chrome://extensions</code> yazın.</li>
+    <li>Sağ üstten <b>"Geliştirici modu"</b>nu açın.</li>
+    <li><b>"Paketlenmemiş öğe yükle"</b>ye basın ve klasörün içindeki <code>sprachbruecke</code> klasörünü seçin.</li>
+    <li>YouTube'da Almanca altyazılı bir video açın.</li>
+  </ol>
+  <p class="muted small">Ayrıntılı ve resimli anlatım: <a href="kurulum.html">kurulum rehberi</a>.</p>
+
+  <h2>Zaten kurulu mu?</h2>
+  <p>Eklentiyi kaldırmayın, kelimeleriniz korunur. Yeni sürüm çıktığında YouTube'da <b>"Sprachbrücke … hazır"</b> şeridi görünür:
+    <b>İndir</b>'e basın, zip'teki <code>sprachbruecke</code> klasörünün içindekileri eski klasörün üzerine kopyalayın ve <b>Güncellemeyi etkinleştir</b>'e basın.</p>
+
+  <h2>Gizlilik</h2>
+  <p class="small">Hesap, kayıt ya da izleme yoktur. Kelimeleriniz ve ilerlemeniz yalnızca kendi tarayıcınızda saklanır. Çeviri için yalnızca çevrilecek metin
+    Google Çeviri'ye, artikel ve Türkçe karşılıklar için yalnızca kelime Vikisözlük'e gider. Eklenti yeni sürüm olup olmadığını bu sitedeki küçük bir dosyadan öğrenir;
+    sizinle ilgili hiçbir bilgi gönderilmez.</p>
+
+  <footer>
+    Hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu (YouTube)</a> ·
+    Çeviriler makine çevirisidir; ara sıra yanlış olabilir.
+  </footer>
+</main>
+<script>
+  // the download button always points at the newest version announced in surum.json
+  fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || !/^\d+(\.\d+){0,3}$/.test(d.latest || '') || !/^https:\/\//.test(d.url || '')) return;
+    document.getElementById('ver').textContent = d.latest;
+    document.getElementById('dl').href = d.url;
+  }).catch(() => {});
+</script>
+</body>
+</html>

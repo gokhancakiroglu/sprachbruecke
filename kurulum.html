@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachbrücke by Gökhan Çakıroğlu – Kurulum</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --surface: #fff; --fg: #1d1d1b; --muted: #62625c; --line: #e2e0d8; --soft: #efede6;
+    --accent: #b37400; --accent-soft: #fdf1d6; --accent-fg: #fff; --link: #0b5cad; --warn: #8a4b00; --warn-soft: #fff1d6;
+    --ink: #2b2b28; --paper: #ffffff; --chrome: #e9e8e3;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --surface: #21211e; --fg: #ecebe6; --muted: #a3a29a; --line: #37362f; --soft: #2a2a26;
+      --accent: #ffc94d; --accent-soft: #3a2f12; --accent-fg: #1d1d1b; --link: #8ab4f8; --warn: #ffd58a; --warn-soft: #3a2f12;
+      --ink: #ecebe6; --paper: #2a2a26; --chrome: #1b1b19;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 18px 72px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 44px 0 10px; text-wrap: balance; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 8px 0; }
+  a { color: var(--link); }
+  .lead { color: var(--muted); font-size: 18px; margin-top: 0; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
+  .warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+  .warn b { color: inherit; }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 18px 0; display: grid; gap: 16px; }
+  ol.steps > li { counter-increment: s; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 18px 72px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 18px; top: 18px; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px; display: grid; place-items: center;
+  }
+  code, .addr { font: 15px Consolas, "Courier New", monospace; background: var(--soft); border-radius: 6px; padding: 2px 7px; }
+  .copyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .copyrow input { font: 16px Consolas, monospace; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); width: 240px; max-width: 100%; }
+  button { font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+  button:hover { filter: brightness(1.07); }
+  .ok { color: var(--muted); font-size: 14px; }
+  figure { margin: 12px 0 2px; }
+  svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 2px 16px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  details[open] { padding-bottom: 10px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--soft); font: 600 13px Consolas, monospace; }
+  /* illustration colours */
+  .i-bg { fill: var(--chrome); } .i-paper { fill: var(--paper); } .i-line { stroke: var(--line); fill: none; }
+  .i-text { fill: var(--ink); font: 13px "Segoe UI", Arial, sans-serif; } .i-muted { fill: var(--muted); font: 12px "Segoe UI", Arial, sans-serif; }
+  .i-hot { fill: var(--accent); } .i-hot-text { fill: var(--accent-fg); font: 600 13px "Segoe UI", Arial, sans-serif; }
+  .i-ring { fill: none; stroke: var(--accent); stroke-width: 3; }
+  .i-btn { fill: var(--paper); stroke: var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sprachbrücke by Gökhan Çakıroğlu – kurulum</h1>
+  <p class="lead">YouTube'da Almanca ve Türkçe altyazıyı birlikte gösteren, kelimeye tıklayınca anlamını açan, deyimleri ve bilmediğiniz kelimeleri işaretleyen, kaydettiğiniz kelimeleri kartlarla ve kısa testlerle size tekrar ettiren tarayıcı eklentisi. Kurulum yaklaşık 2 dakika sürer.</p>
+
+  <div class="box warn">
+    <b>Önce bilin:</b> Eklenti yalnızca <b>bilgisayarda</b> çalışır (Windows, Mac ya da Linux; Chrome, Edge, Brave veya Opera). Telefon ve tablette çalışmaz.
+  </div>
+
+  <div class="box">
+    <b>Sprachbrücke 3.0 ya da 4.0 zaten kurulu mu?</b> Yeniden kurmanız gerekmez; kelimeleriniz korunur. <a href="#gecis">Eski sürümden 5.0'a geçiş</a> bölümündeki üç adımı yapmanız yeterli.
+  </div>
+
+  <h2>Kurulum adımları</h2>
+  <ol class="steps">
+    <li>
+      <h3>Zip dosyasını bir klasöre çıkarın</h3>
+      <p>Bu sayfayı zip'in içinden açtıysanız önce zip'e sağ tıklayıp <b>"Tümünü ayıkla"</b> deyin. Çıkan <code>Sprachbruecke-5.0.0</code> klasörünü kalıcı bir yere koyun, örneğin <b>Belgeler</b>.</p>
+      <p class="muted small">Önemli: Kurulumdan sonra bu klasörü silmeyin ve taşımayın. Eklenti dosyalarını buradan okur; klasör kaybolursa eklenti çalışmaz.</p>
+    </li>
+    <li>
+      <h3>Tarayıcıda uzantılar sayfasını açın</h3>
+      <p>Aşağıdaki adresi kopyalayıp tarayıcının adres çubuğuna yapıştırın ve <kbd>Enter</kbd>'a basın. (Güvenlik nedeniyle bu adres tıklanarak açılamaz.)</p>
+      <div class="copyrow">
+        <input id="addr" value="chrome://extensions" readonly aria-label="Uzantılar sayfasının adresi">
+        <button id="copy" type="button">Adresi kopyala</button>
+        <span id="copied" class="ok" role="status"></span>
+      </div>
+      <p class="muted small">Edge'de <code>edge://extensions</code>, Brave'de <code>brave://extensions</code>, Opera'da <code>opera://extensions</code> yazın.</p>
+    </li>
+    <li>
+      <h3>"Geliştirici modu"nu açın</h3>
+      <p>Uzantılar sayfasının <b>sağ üst</b> köşesindeki "Geliştirici modu" anahtarını açın. (Edge'de bu anahtar sol alttadır.)</p>
+      <figure>
+        <svg viewBox="0 0 640 120" role="img" aria-label="Uzantılar sayfasının sağ üstünde Geliştirici modu anahtarı">
+          <rect class="i-bg" width="640" height="120"/>
+          <rect class="i-paper" x="0" y="0" width="640" height="54"/>
+          <text class="i-text" x="20" y="33" style="font-weight:600;font-size:16px">Uzantılar</text>
+          <text class="i-text" x="452" y="33">Geliştirici modu</text>
+          <rect class="i-hot" x="566" y="18" width="44" height="22" rx="11"/>
+          <circle cx="599" cy="29" r="8" fill="#fff"/>
+          <rect class="i-ring" x="440" y="8" width="182" height="40" rx="10"/>
+          <text class="i-muted" x="20" y="92">Anahtar açılınca hemen altında üç düğme belirir.</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <h3>"Paketlenmemiş öğe yükle"ye basın ve klasörü seçin</h3>
+      <p>Sol üstte beliren <b>"Paketlenmemiş öğe yükle"</b> düğmesine basın. Açılan pencerede 1. adımdaki klasörün içine girin, <code>sprachbruecke</code> adlı klasörü <b>bir kez tıklayarak seçin</b> ve "Klasör Seç"e basın.</p>
+      <figure>
+        <svg viewBox="0 0 640 210" role="img" aria-label="Paketlenmemiş öğe yükle düğmesi ve sprachbruecke klasörünün seçilmesi">
+          <rect class="i-bg" width="640" height="210"/>
+          <rect class="i-hot" x="20" y="16" width="196" height="34" rx="17"/>
+          <text class="i-hot-text" x="36" y="38">Paketlenmemiş öğe yükle</text>
+          <rect class="i-btn" x="226" y="16" width="130" height="34" rx="17"/>
+          <text class="i-muted" x="246" y="38">Uzantıyı paketle</text>
+          <rect class="i-btn" x="366" y="16" width="96" height="34" rx="17"/>
+          <text class="i-muted" x="388" y="38">Güncelle</text>
+          <rect class="i-paper" x="20" y="68" width="600" height="126" rx="8"/>
+          <rect class="i-line" x="20" y="68" width="600" height="126" rx="8"/>
+          <text class="i-muted" x="36" y="92">Belgeler  ›  Sprachbruecke-5.0.0</text>
+          <rect class="i-hot" x="36" y="104" width="250" height="30" rx="6" opacity=".22"/>
+          <rect class="i-ring" x="36" y="104" width="250" height="30" rx="6"/>
+          <path d="M48 112h10l3 3h13v12H48z" class="i-hot"/>
+          <text class="i-text" x="84" y="124" style="font-weight:600">sprachbruecke</text>
+          <text class="i-muted" x="300" y="124">← bu klasörü seçin (içine girmeyin)</text>
+          <text class="i-muted" x="48" y="156">1-KURULUM.html</text>
+          <text class="i-muted" x="48" y="178">OKUBENI.txt</text>
+        </svg>
+        <figcaption>Doğru klasör, içinde <code>manifest.json</code> dosyası olan <code>sprachbruecke</code> klasörüdür.</figcaption>
+      </figure>
+    </li>
+    <li>
+      <h3>Hazır: karşılama sayfası açılır</h3>
+      <p>Kurulum bitince "Kurulum tamam" yazan bir sayfa açılır ve nasıl kullanılacağını gösterir. Simgeyi araç çubuğunda hep görmek için sağ üstteki <b>yapboz</b> simgesine, sonra Sprachbrücke'nin yanındaki <b>raptiyeye</b> tıklayın.</p>
+      <figure>
+        <svg viewBox="0 0 640 96" role="img" aria-label="Araç çubuğunda yapboz simgesi ve Sprachbrücke simgesi">
+          <rect class="i-bg" width="640" height="96"/>
+          <rect class="i-paper" x="16" y="22" width="430" height="36" rx="18"/>
+          <text class="i-muted" x="36" y="45">youtube.com/watch?v=…</text>
+          <rect x="470" y="24" width="32" height="32" rx="8" fill="#202124"/>
+          <rect x="477" y="35" width="18" height="4" rx="2" fill="#ffc94d"/>
+          <rect x="480" y="43" width="12" height="4" rx="2" fill="#e9453c"/>
+          <path d="M483 29l5 3-5 3z" fill="#fff"/>
+          <circle cx="498" cy="27" r="8" class="i-hot"/>
+          <text x="498" y="31" text-anchor="middle" class="i-hot-text" style="font-size:10px">3</text>
+          <path class="i-text" d="M540 30h6a3 3 0 0 1 6 0h6v7a3 3 0 0 0 0 6v7h-7a3 3 0 0 0-6 0h-5v-6a3 3 0 0 1 0-7z"/>
+          <text class="i-muted" x="16" y="84">Simgedeki sayı, o gün tekrar edilecek kelimeleri gösterir.</text>
+        </svg>
+      </figure>
+    </li>
+    <li>
+      <h3>YouTube'da Almanca bir video açın</h3>
+      <p>Daha önce açık olan YouTube sekmeleri varsa yenileyin (<kbd>F5</kbd>). Almanca altyazısı olan bir videoda altyazı iki dilde görünür.</p>
+      <ul>
+        <li><b>Fareyi altyazının üzerine getirin:</b> video durur, çekince devam eder.</li>
+        <li><b>Kelimeye tıklayın:</b> o cümledeki anlamı, artikeli (der/die/das) ve temel biçimi açılır. <b>"sözlük"</b> etiketli anlamlar Vikisözlük'te insanların yazdığı çevirilerdir. Kelimenin yanındaki <b>≈A1 … ≈C1</b> ne kadar sık kullanıldığını gösterir. <b>📘 Dilbilgisi</b> kutusu cümlenin yapısını Türkçeyle karşılaştırarak anlatır.</li>
+        <li><b>İsimlerin önündeki renkli nokta</b> artikeli gösterir: <span style="color:#1a73e8">●</span> der, <span style="color:#d93025">●</span> die, <span style="color:#188038">●</span> das.</li>
+        <li><b>Yeşil altı çizili kelimeler</b> bir deyimin parçasıdır; tıklayınca deyimin anlamı da çıkar.</li>
+        <li><b>Noktalı altı çizili kelimeler</b> henüz bilmediğiniz kelimelerdir. Bildiklerinizi <b>✓ Biliyorum</b> ile işaretleyin, bir daha işaretlenmez.</li>
+        <li><b>☆ Kaydet:</b> kelime, cümlesiyle birlikte saklanır; eklenti simgesinden "Tekrar"a girip kartlarla çalışırsınız.</li>
+        <li><kbd>R</kbd> aynı cümleyi tekrar tekrar çalar, <kbd>E</kbd> videoyu yavaşlatır. Video bitince ya da sağdaki paneldeki <b>📝 Test</b> ile o videodan kısa bir test çözersiniz.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>Web sayfalarında Almanca okumak</h2>
+  <p>Almanca bir haber ya da makale sayfasında eklenti simgesine basıp <b>"🌐 Bu sayfada Almanca okuma modunu aç"</b>ı seçin (ya da sayfada sağ tıklayıp <b>"Sprachbrücke: bu sayfada okuma modunu aç"</b>ı seçin). Sonra bir kelimeye <b>çift tıklayın</b>: YouTube'daki kelime penceresinin aynısı açılır. Birkaç kelimeyi seçerseniz çıkan <b>"Sprachbrücke: çevir"</b> düğmesiyle hepsini birlikte çevirebilirsiniz.</p>
+  <p class="muted small">Okuma modu yalnızca sizin açtığınız sekmede, siz açtığınızda çalışır. Tarayıcının kendi sayfalarında ve uzantı mağazasında açılmaz.</p>
+
+  <h2 id="gecis">Eski sürümden 5.0'a geçiş</h2>
+  <p>Sprachbrücke 3.0 ya da 4.0 kuruluysa eklentiyi kaldırmayın. Kelimeleriniz, tekrar geçmişiniz ve ayarlarınız yeni sürümde aynen kalır. 4.0 kullanıyorsanız YouTube'da çıkan <b>"Sprachbrücke 5.0.0 hazır"</b> şeridindeki düğmeler aşağıdaki adımları kolaylaştırır.</p>
+  <ol class="steps">
+    <li>
+      <h3>Önce yedek alın</h3>
+      <p>Eklenti simgesi → Yardım → <b>"Yedek al / geri yükle"</b> → <b>Yedeği indir (.json)</b>. Her şey yolunda giderse bu dosyaya ihtiyacınız olmaz; yalnızca önlem.</p>
+    </li>
+    <li>
+      <h3>Yeni dosyaları eskilerinin üzerine kopyalayın</h3>
+      <p>Bu zip'i ayıklayın. İçindeki <code>sprachbruecke</code> klasörünü açın, içindeki <b>her şeyi</b> seçip kopyalayın ve kurulumda seçtiğiniz eski <code>sprachbruecke</code> klasörünün içine yapıştırın. Windows sorarsa <b>"Hedefteki dosyaları değiştir"</b>i seçin.</p>
+      <p class="muted small">Eski klasörün yerini hatırlamıyorsanız: uzantılar sayfasında Sprachbrücke kartındaki "Ayrıntılar"a basın; sayfanın altındaki "Kaynak" bölümünde eklentinin yüklendiği klasör yazar.</p>
+    </li>
+    <li>
+      <h3>Eklentiyi yenileyin</h3>
+      <p>Uzantılar sayfasında (<code>chrome://extensions</code>) Sprachbrücke kartındaki <b>yenile (↻)</b> düğmesine basın (4.0'da şeritteki <b>Güncellemeyi etkinleştir</b> de olur). Kartta <b>5.0.0</b> yazdığını görün, sonra açık YouTube sekmelerini yenileyin (<kbd>F5</kbd>).</p>
+    </li>
+  </ol>
+  <div class="box">
+    <b>5.0'da neler yeni?</b>
+    <ul>
+      <li><b>Artikel renkleri:</b> altyazıda isimlerin önünde renkli nokta: mavi der, kırmızı die, yeşil das. Renk her zaman kelimenin tekil artikelidir.</li>
+      <li><b>Daha doğru anlam:</b> Vikisözlük'te insanların yazdığı Türkçe karşılıklar "sözlük" etiketiyle önce gelir; makine çevirisi yedekte kalır.</li>
+      <li><b>Kelime seviyesi:</b> kelime penceresinde ≈A1 … ≈C1 (altyazılarda ne kadar sık geçtiğine göre).</li>
+      <li><b>Dilbilgisi notları:</b> Perfekt, yan cümle, modal fiil, edat + hal gibi kalıplar Türkçeyle karşılaştırılarak kısaca anlatılır.</li>
+      <li><b>Video listelerinde rozet:</b> daha önce izlediğiniz videoların küçük resminde "%87 biliyorsun" yazar.</li>
+      <li><b>Kelime penceresinde daha fazlası:</b> fiillerin çekimi (ich gehe · ging · ist gegangen), Vikisözlük'ten örnek cümleler (🔊 ile dinlenir) ve kelime ailesi.</li>
+      <li><b>Dinleme modu (L):</b> altyazı bulanık durur, fareyi üzerine getirince açılır; önce kulakla anlamayı denersiniz.</li>
+      <li><b>Dikte (✍):</b> her cümleden sonra video durur, duyduğunuzu yazarsınız; doğru, yakın ve yanlış kelimeler renkle gösterilir.</li>
+      <li><b>Gölgeleme (🎤 Söyle):</b> tekrar kartında cümleyi söylersiniz, ne kadar doğru söylediğiniz gösterilir.</li>
+      <li><b>Günlük hatırlatma:</b> akşam 19:00'da (saat seçilebilir) tekrar bekleyen kelime varsa küçük bir bildirim.</li>
+      <li><b>Telefonda tekrar:</b> kartlarınızı tek bir dosya olarak indirip telefonda internetsiz çalışırsınız.</li>
+      <li><b>Kelime kartında video karesi:</b> kelimeyi kaydettiğiniz anın küçük resmi kartta görünür.</li>
+      <li><b>Gökhan Çakıroğlu'nun önerileri ve kelime listeleri:</b> önerilen videolar "Videolar" bölümünde; bir videonun kelime listesi varsa tek tıkla Kelimelerim'e eklenir.</li>
+      <li><b>Haftalık paylaşım görseli:</b> İlerleme bölümünden bu haftanın özetini resim olarak indirip paylaşabilirsiniz.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <b>4.0'da gelenler</b>
+    <ul>
+      <li><b>Deyimler:</b> yaklaşık 150 yaygın deyim altyazıda işaretlenir, anlamı kelime penceresinde çıkar ve kaydedilebilir.</li>
+      <li><b>Bilmediğiniz kelimeler</b> altyazıda işaretlenir; panelde videonun yüzde kaçını bildiğiniz görünür.</li>
+      <li><b>Cümle döngüsü (R)</b> ve <b>yavaş oynatma (E)</b>.</li>
+      <li><b>Kısa test:</b> anlam, boşluk doldurma ve dikte soruları.</li>
+      <li><b>Yeni tekrar kartları:</b> Türkçe → Almanca ve artikel (der/die/das). Karttan kelimenin geçtiği cümleyi videoda dinleyebilirsiniz.</li>
+      <li><b>İlerleme:</b> günlük hedef, art arda gün serisi ve haftalık görünüm. <b>Videolar:</b> izlediğiniz videoların listesi.</li>
+      <li><b>Okuma modu:</b> web sayfalarında kelimeye çift tıklayınca anlamı.</li>
+      <li><b>Güncelleme duyurusu:</b> bundan sonraki sürümler çıktığında eklenti size haber verir; güncellemeyi tek düğmeyle etkinleştirirsiniz.</li>
+    </ul>
+  </div>
+
+  <h2>Sık sorulanlar</h2>
+  <details>
+    <summary>Tarayıcı açılırken "Geliştirici modundaki uzantıları devre dışı bırakın" diyor</summary>
+    <p>Bu uyarı, eklenti mağazadan kurulmadığı için çıkar ve normaldir. Pencereyi <b>çarpıdan kapatın</b>; "Devre dışı bırak"a basmayın. Yanlışlıkla bastıysanız uzantılar sayfasından eklentiyi yeniden açabilirsiniz.</p>
+  </details>
+  <details>
+    <summary>Altyazı görünmüyor</summary>
+    <ul>
+      <li>Videonun Almanca altyazısı olmalı (oynatıcıdaki <b>CC</b> düğmesi). Altyazısız videoda eklenti çalışamaz.</li>
+      <li>Reklam bitene kadar bekleyin ve videoyu birkaç saniye oynatın; eklenti kendiliğinden yeniden dener.</li>
+      <li>Videonun sağındaki Sprachbrücke panelinde <b>↻</b> düğmesine basın ya da sayfayı yenileyin (<kbd>F5</kbd>).</li>
+      <li>Eklenti simgesine basıp sağ üstteki anahtarın <b>açık</b> olduğuna bakın.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>"Manifest dosyası eksik" hatası aldım</summary>
+    <p>Yanlış klasör seçilmiş. Dıştaki <code>Sprachbruecke-5.0.0</code> klasörünü değil, onun içindeki <code>sprachbruecke</code> klasörünü seçin. Zip'i ayıklamadan seçmeye çalıştıysanız önce 1. adımı yapın.</p>
+  </details>
+  <details>
+    <summary>Yeni sürüm geldiğinde nasıl güncellerim?</summary>
+    <p>Yeni sürüm çıktığında YouTube'da sağ üstte, eklenti penceresinde ve tekrar sayfasında <b>"Sprachbrücke … hazır"</b> şeridi görünür. Eklenti bunun için 6 saatte bir hazırlayanın web sitesindeki küçük bir sürüm dosyasına bakar.</p>
+    <ol>
+      <li>İsterseniz önce eklenti simgesi → Yardım → <b>"Yedek al / geri yükle"</b> ile yedek alın.</li>
+      <li>Şeritteki <b>İndir</b>'e basın. Zip'i ayıklayın ve içindeki <code>sprachbruecke</code> klasörünün <b>içindekileri</b> eski <code>sprachbruecke</code> klasörünün üzerine kopyalayın ("hedefteki dosyaları değiştir").</li>
+      <li>Şeritteki <b>Güncellemeyi etkinleştir</b>'e basın. Eklenti yeni dosyalarla yeniden başlar ve "güncellendi" sayfası açılır. Sonra açık YouTube sekmelerini yenileyin (<kbd>F5</kbd>).</li>
+    </ol>
+    <p class="muted small">Dosyaları kopyalamadan etkinleştirirseniz eklenti eski sürümde kalır ve ne eksik olduğunu söyleyen bir sayfa açılır. Şerit yoksa 3. adım yerine uzantılar sayfasında Sprachbrücke kartındaki yenile (↻) düğmesine basın. Güncellemek için eklentiyi kaldırmanız gerekmez; "Kaldır" ile silerseniz kayıtlı kelimeleriniz de silinir.</p>
+  </details>
+  <details>
+    <summary>Kelimelerim nerede saklanıyor? Gizlilik</summary>
+    <ul>
+      <li>Hesap, kayıt ya da izleme yoktur. Eklenti hiçbir veriyi hazırlayana göndermez.</li>
+      <li>Kelimeleriniz, ilerlemeniz, izlediğiniz videoların listesi ve ayarlarınız yalnızca bu tarayıcıda saklanır.</li>
+      <li>Çeviri için yalnızca çevrilecek metin Google Çeviri'ye (ulaşılamazsa MyMemory'ye), artikel ve Türkçe karşılıklar için yalnızca kelimenin kendisi Almanca Vikisözlük'e gönderilir.</li>
+      <li>Okuma modu yalnızca sizin açtığınız sekmede çalışır; eklenti başka sayfaları okumaz.</li>
+      <li><b>🎤 Söyle</b> (gölgeleme) kullandığınızda sesiniz, Chrome'un kendi konuşma tanıma servisine (Google) gider; eklenti sesi saklamaz. Kullanmazsanız mikrofon hiç açılmaz.</li>
+      <li>Kelime kartlarındaki video kareleri ve kelimeleriniz yalnızca bu bilgisayarda saklanır.</li>
+      <li>Yeni sürüm olup olmadığını öğrenmek için eklenti 6 saatte bir, hazırlayanın web sitesinden küçük bir sürüm dosyasını indirir. Bu sırada sizinle ilgili hiçbir bilgi gönderilmez.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Okuma modu bir sayfada açılmıyor</summary>
+    <p>Tarayıcının kendi sayfaları (<code>chrome://…</code>), uzantı mağazası ve bazı korumalı sayfalar eklentilere kapalıdır; bu normaldir. Normal bir haber ya da makale sayfasında deneyin. Sayfa yeni yüklendiyse birkaç saniye bekleyip tekrar deneyin.</p>
+  </details>
+  <details>
+    <summary>Her kelimenin altı çizili, ya da çok az kelime işaretleniyor</summary>
+    <p>Eklenti simgesine basın ve ayarlardaki <b>"Temel kelimeleri bildiğimi varsay"</b> seçeneğini değiştirin (yalnızca işaretlediklerim / A1 / A2). Bildiğiniz kelimeleri kelime penceresindeki <b>✓ Biliyorum</b> ile işaretledikçe çizgiler azalır. İsterseniz <b>"Bilmediğim kelimeleri işaretle"</b> seçeneğini kapatıp işaretlemeyi tamamen kaldırabilirsiniz.</p>
+  </details>
+  <details>
+    <summary>Eklenti neden bildirim ve sınırsız depolama izni istiyor?</summary>
+    <p><b>Bildirim:</b> günlük hatırlatma için (tekrar bekleyen kelime yoksa bildirim gelmez; eklenti penceresindeki "Günlük hatırlatma" ile kapatılır). <b>Sınırsız depolama:</b> kelime kartlarındaki küçük video kareleri için; hepsi yalnızca bu bilgisayarda kalır.</p>
+  </details>
+  <details>
+    <summary>🎤 Söyle "mikrofon izni verilmedi" diyor</summary>
+    <p>Tekrar sayfasının adres çubuğundaki mikrofon simgesine basıp izin verin. Bu özellik Chrome'un konuşma tanımasını kullanır; Brave gibi bazı tarayıcılarda çalışmayabilir.</p>
+  </details>
+  <details>
+    <summary>Kelimelerin önündeki renkli noktalar ne demek?</summary>
+    <p>Nokta, ismin artikelini gösterir: <span style="color:#1a73e8">●</span> der, <span style="color:#d93025">●</span> die, <span style="color:#188038">●</span> das. Çoğul ve çekimli biçimlerde de tekil artikelin rengi kullanılır (Häuser → das Haus → yeşil). Bilgi Vikisözlük'ten gelir; yeni bir videoda noktalar birkaç saniye içinde yavaş yavaş belirir, sonraki videolarda hızlanır. Cümle başındaki kelimelerde nokta olmaz. İstemezseniz ayarlardan <b>"Artikel renkleri"</b>ni kapatın.</p>
+  </details>
+  <details>
+    <summary>≈A1, ≈B2 gibi seviyeler resmî mi?</summary>
+    <p>Hayır. Seviye, kelimenin film ve dizi altyazılarında ne kadar sık geçtiğine göre tahmin edilir: en sık 800 kelime ≈A1, 2000'e kadar ≈A2, 4000'e kadar ≈B1, 8000'e kadar ≈B2, gerisi ≈C1. Hangi kelimeyi önce öğreneceğinize karar vermek için iyi bir ipucudur. Ayarlardan kapatılabilir.</p>
+  </details>
+  <details>
+    <summary>Dilbilgisi notu yanlış görünüyor</summary>
+    <p>Notlar kurallarla, internet ve yapay zekâ kullanılmadan çıkarılır; bazı nadir cümlelerde yanılabilir. Not, kelimenin anlamını değiştirmez. İsterseniz ayarlardan <b>"Dilbilgisi notları"</b>nı kapatın.</p>
+  </details>
+  <details>
+    <summary>Video listelerindeki "% biliyorsun" rozeti neden bazı videolarda yok?</summary>
+    <p>Rozet yalnızca Sprachbrücke ile daha önce izlediğiniz videolarda çıkar; oran, video izlenirken ölçülür. YouTube, açılmamış bir videonun altyazısını eklentilere vermiyor, bu yüzden hiç izlenmemiş videolar için oran hesaplanamaz. Almanca altyazısı olmadığı görülen videoda "Almanca altyazı yok" yazar.</p>
+  </details>
+  <details>
+    <summary>Eklentiyi nasıl kaldırırım?</summary>
+    <p>Uzantılar sayfasında Sprachbrücke kartında <b>"Kaldır"</b>a basın, sonra klasörü silebilirsiniz.</p>
+  </details>
+  <details>
+    <summary>Sorun yaşıyorum, nasıl bildiririm?</summary>
+    <p>Sorunlu YouTube videosunu açın, eklenti simgesine basın, <b>Yardım</b> sekmesinde <b>"Tanılama bilgisini kopyala"</b>ya tıklayın ve kopyalanan metni mesajınıza yapıştırın. İçinde kişisel bilgi yoktur.</p>
+  </details>
+
+  <p class="muted small" style="margin-top:36px">Sprachbrücke by Gökhan Çakıroğlu 5.0.0 · Almanca → Türkçe · Çeviriler makine çevirisidir; ara sıra yanlış olabilir. YouTube'un yapısı değişirse eklentinin güncellenmesi gerekebilir.</p>
+  <p class="muted small">Bu paketi hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu</a> (YouTube). Soru ve sorunlarınızı kanaldaki videoların altına yorum olarak yazabilirsiniz.</p>
+</main>
+<script>
+  // Copies the extensions address; falls back to selecting it for Ctrl+C.
+  document.getElementById('copy').addEventListener('click', async () => {
+    const input = document.getElementById('addr');
+    const note = document.getElementById('copied');
+    input.select();
+    try {
+      await navigator.clipboard.writeText(input.value);
+      note.textContent = 'Kopyalandı. Adres çubuğuna yapıştırın (Ctrl+V).';
+    } catch (e) {
+      const ok = document.execCommand && document.execCommand('copy');
+      note.textContent = ok ? 'Kopyalandı. Adres çubuğuna yapıştırın (Ctrl+V).' : 'Adres seçildi: Ctrl+C ile kopyalayın.';
+    }
+  });
+</script>
+</body>
+</html>
