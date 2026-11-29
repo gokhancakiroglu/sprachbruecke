@@ -28,6 +28,9 @@
   .lead { font-size: 19px; margin: 14px 0 0; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 22px; }
   .download { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .installed { border-color: var(--accent); background: var(--accent-soft); }
+  button.btn { border: 0; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
+  button.btn:disabled { opacity: .6; cursor: default; }
   .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px;
     padding: 14px 24px; border-radius: 12px; text-decoration: none; }
   .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 600; font-size: 16px; padding: 12px 18px; }
@@ -47,9 +50,18 @@
   <p class="lead">YouTube videolarında Almanca ve Türkçe altyazıyı alt alta gösteren, kelimeye tıklayınca o cümledeki anlamını açan ücretsiz Chrome eklentisi.
     Hesap yok, ücret yok, reklam yok.</p>
 
+  <!-- shown when Sprachbrücke 5.1 or newer is installed in this browser (it answers this site only) -->
+  <section class="card installed" id="installed" hidden>
+    <p id="inst-text" style="margin:0"></p>
+    <div class="download" style="margin-top:12px">
+      <button id="inst-update" class="btn" type="button" hidden>⟳ Tek tıkla güncelle</button>
+    </div>
+    <p id="inst-msg" class="muted small" style="margin:10px 0 0"></p>
+  </section>
+
   <section class="card">
     <div class="download">
-      <a id="dl" class="btn" href="Sprachbruecke-5.0.0.zip" download>⬇ İndir · sürüm <span id="ver">5.0.0</span></a>
+      <a id="dl" class="btn" href="Sprachbruecke-5.1.0.zip" download>⬇ İndir · sürüm <span id="ver">5.1.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
     </div>
     <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
@@ -78,8 +90,11 @@
   <p class="muted small">Ayrıntılı ve resimli anlatım: <a href="kurulum.html">kurulum rehberi</a>.</p>
 
   <h2>Zaten kurulu mu?</h2>
-  <p>Eklentiyi kaldırmayın, kelimeleriniz korunur. Yeni sürüm çıktığında YouTube'da <b>"Sprachbrücke … hazır"</b> şeridi görünür:
-    <b>İndir</b>'e basın, zip'teki <code>sprachbruecke</code> klasörünün içindekileri eski klasörün üzerine kopyalayın ve <b>Güncellemeyi etkinleştir</b>'e basın.</p>
+  <p>Eklentiyi kaldırmayın, kelimeleriniz korunur. <b>5.1 ve sonrası:</b> yeni sürüm çıktığında bu sayfanın üstünde ve YouTube'daki
+    <b>"Sprachbrücke … hazır"</b> şeridinde <b>⟳ Tek tıkla güncelle</b> düğmesi çıkar. İlk seferde Chrome, eklentinin klasörünü seçmenizi
+    ve dosyaları düzenlemeye izin vermenizi ister; sonrası tek tık.</p>
+  <p class="muted small"><b>5.0 ve öncesi (bir kereye mahsus):</b> şeritteki <b>İndir</b>'e basın, zip'teki <code>sprachbruecke</code> klasörünün
+    içindekileri eski klasörün üzerine kopyalayın ve <b>Güncellemeyi etkinleştir</b>'e basın.</p>
 
   <h2>Gizlilik</h2>
   <p class="small">Hesap, kayıt ya da izleme yoktur. Kelimeleriniz ve ilerlemeniz yalnızca kendi tarayıcınızda saklanır. Çeviri için yalnızca çevrilecek metin
@@ -92,12 +107,48 @@
   </footer>
 </main>
 <script>
-  // the download button always points at the newest version announced in surum.json
-  fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
-    if (!d || !/^\d+(\.\d+){0,3}$/.test(d.latest || '') || !/^https:\/\//.test(d.url || '')) return;
-    document.getElementById('ver').textContent = d.latest;
-    document.getElementById('dl').href = d.url;
-  }).catch(() => {});
+(() => {
+  // Sprachbrücke's fixed id (manifest "key"); from 5.1 on it answers this site: installed version, open the update page
+  const EXT_ID = 'pkgpdckcgcajebkfidjgajphanhgmalf';
+  const $ = (id) => document.getElementById(id);
+  const ask = (msg) => new Promise((resolve) => {
+    try {
+      if (!(window.chrome && chrome.runtime && chrome.runtime.sendMessage)) { resolve(null); return; }
+      chrome.runtime.sendMessage(EXT_ID, msg, (r) => { void chrome.runtime.lastError; resolve(r || null); });
+    } catch (e) { resolve(null); }
+  });
+  const newer = (a, b) => {
+    const x = String(a).split('.').map(Number);
+    const y = String(b).split('.').map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+  };
+  const file = fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
+  Promise.all([file, ask({ type: 'hello' })]).then(([d, me]) => {
+    const ok = d && /^\d+(\.\d+){0,3}$/.test(d.latest || '') && /^https:\/\//.test(d.url || '');
+    // the download button always points at the newest version announced in surum.json
+    if (ok) { $('ver').textContent = d.latest; $('dl').href = d.url; }
+    if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
+    $('installed').hidden = false;
+    if (ok && newer(d.latest, me.version)) {
+      $('inst-text').textContent = '';
+      $('inst-text').append('Bu bilgisayarda Sprachbrücke ', Object.assign(document.createElement('b'), { textContent: me.version }),
+        ' kurulu. Yeni sürüm ', Object.assign(document.createElement('b'), { textContent: d.latest }), ' hazır.');
+      $('inst-update').hidden = false;
+      $('inst-update').addEventListener('click', async () => {
+        $('inst-update').disabled = true;
+        const r = await ask({ type: 'openUpdate' });
+        $('inst-msg').textContent = r && r.ok
+          ? 'Eklentinin güncelleme sayfası yeni sekmede açıldı: orada "⟳ Tek tıkla güncelle"ye basın.'
+          : 'Eklentiye ulaşılamadı. Sayfayı yenileyip yeniden deneyin ya da YouTube\'daki şeridi kullanın.';
+        $('inst-update').disabled = false;
+      });
+    } else {
+      $('inst-text').textContent = `✓ Bu bilgisayarda en yeni sürüm kurulu (${me.version}).`;
+    }
+  });
+})();
 </script>
 </body>
 </html>

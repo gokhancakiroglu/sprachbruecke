@@ -1,5 +1,6 @@
 {
-  "latest": "5.0.0",
-  "message": "Sprachbrücke 5.0: artikel renkleri, Türkçe dilbilgisi notları, dikte, gölgeleme ve daha fazlası.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.0.0.zip"
+  "latest": "5.1.0",
+  "message": "Sprachbrücke 5.1: konu paketleri (Aile, Ev, Doktorda …), daha akıllı tekrar zamanlaması ve bundan sonraki sürümler için tek tıkla güncelleme. Bu, elle yapacağınız son güncelleme.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.1.0.zip",
+  "at": "2026-11-29"
 }
