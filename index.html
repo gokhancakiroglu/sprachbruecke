@@ -61,7 +61,7 @@
 
   <section class="card">
     <div class="download">
-      <a id="dl" class="btn" href="Sprachbruecke-5.2.0.zip" download>⬇ İndir · sürüm <span id="ver">5.2.0</span></a>
+      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.2.0/Sprachbruecke-5.2.0.zip">⬇ İndir · sürüm <span id="ver">5.2.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
     </div>
     <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
@@ -112,6 +112,7 @@
 (() => {
   // Sprachbrücke's fixed id (manifest "key"); from 5.1 on it answers this site: installed version, open the update page
   const EXT_ID = 'pkgpdckcgcajebkfidjgajphanhgmalf';
+  const RELEASES = 'https://github.com/gokhancakiroglu/sprachbruecke/releases';
   const $ = (id) => document.getElementById(id);
   const ask = (msg) => new Promise((resolve) => {
     try {
@@ -129,8 +130,12 @@
 
   Promise.all([file, ask({ type: 'hello' })]).then(([d, me]) => {
     const ok = d && /^\d+(\.\d+){0,3}$/.test(d.latest || '') && /^https:\/\//.test(d.url || '');
-    // the download button always points at the newest version announced in surum.json
-    if (ok) { $('ver').textContent = d.latest; $('dl').href = d.url; }
+    // the download button points at the newest version announced in surum.json, as a GitHub release
+    // file (GitHub counts its downloads: istatistik.html). The one-click update keeps using d.url.
+    if (ok) {
+      $('ver').textContent = d.latest;
+      $('dl').href = `${RELEASES}/download/v${d.latest}/Sprachbruecke-${d.latest}.zip`;
+    }
     if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
     $('installed').hidden = false;
     if (ok && newer(d.latest, me.version)) {
