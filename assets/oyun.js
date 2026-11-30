@@ -173,9 +173,24 @@
   if (state.challenge) Object.assign(state, { mode: state.challenge.mode, level: state.challenge.level, tense: state.challenge.tense });
   renderStart();
 
-  // the download button goes straight to the newest zip when the version file says which one
-  fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
-    const v = d && typeof d.latest === 'string' && /^\d+\.\d+\.\d+$/.test(d.latest) ? d.latest : '';
-    if (v) $('dl').href = `https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v${v}/Sprachbruecke-${v}.zip`;
-  }).catch(() => { /* the link to the install section stays */ });
+  // the extension needs a computer: on a phone or tablet the button explains that (install section);
+  // on a computer it downloads the newest zip when the version file says which one (6.1.1)
+  const phone = window.matchMedia('(pointer: coarse), (max-width: 820px)').matches;
+  if (phone) {
+    $('dl').textContent = '💻 Bilgisayarına ücretsiz kur';
+  } else {
+    fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const v = d && typeof d.latest === 'string' && /^\d+\.\d+\.\d+$/.test(d.latest) ? d.latest : '';
+      if (v) $('dl').href = `https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v${v}/Sprachbruecke-${v}.zip`;
+    }).catch(() => { /* the link to the install section stays */ });
+  }
+
+  // a second challenge link opened in the same tab changes only the "#…" part (6.1.1)
+  window.addEventListener('hashchange', () => {
+    const c = O.parseChallenge(location.hash);
+    if (!c || state.round) return;
+    state.challenge = c;
+    Object.assign(state, { mode: c.mode, level: c.level, tense: c.tense });
+    renderStart();
+  });
 })();

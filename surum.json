@@ -1,7 +1,7 @@
 {
-  "latest": "6.1.0",
-  "message": "Sprachbrücke 6.1: fiil çekiminde altı kişi ve geçmiş zaman, tekrar kartlarında resimler ve sitede telefonda da oynanan oyun (arkadaşına meydan oku). Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.1.0.zip",
+  "latest": "6.1.1",
+  "message": "Sprachbrücke 6.1.1: fiil çekimi oyununda iki anlamlı fiillerde (schaffen, übersetzen …) yanlış cevabın doğru sayılması ve birkaç küçük hata düzeltildi. 6.1'in yenilikleri: kartlarda resim, tam fiil çekimi, sitede oyun. Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.1.1.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",
