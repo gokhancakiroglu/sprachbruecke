@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almanca oyunu: der, die, das ve fazlası – Sprachbrücke</title>
+<meta name="description" content="60 saniyelik ücretsiz Almanca oyunu: der, die, das; haben mi sein mi?; çoğulu ne?; fiil çekimi. Telefonda da oynanır. Puanını paylaş, arkadaşına meydan oku.">
+<link rel="canonical" href="https://gokhancakiroglu.github.io/sprachbruecke/oyun.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Sprachbrücke">
+<meta property="og:url" content="https://gokhancakiroglu.github.io/sprachbruecke/oyun.html">
+<meta property="og:title" content="Almanca oyunu: der, die, das – bana meydan okur musun?">
+<meta property="og:description" content="60 saniyede olabildiğince çok soru: artikel, haben/sein, çoğul, fiil çekimi. Ücretsiz, kayıt yok.">
+<meta property="og:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="oyun-page">
+
+<header class="top">
+  <a class="logo" href="./">Sprachbrücke</a>
+  <nav aria-label="Sayfa">
+    <a href="./#nasil">Eklenti nasıl çalışır?</a>
+    <a href="./#kur">Kurulum</a>
+  </nav>
+</header>
+
+<main class="ink oyun">
+  <div class="wrap narrow">
+    <h1>Almanca oyunu</h1>
+    <p class="lead">60 saniyede olabildiğince çok soruyu bil. Telefonda da oynanır; kayıt yok.</p>
+
+    <p class="challenge-note" id="challenge" hidden></p>
+
+    <section class="play-card" id="start" aria-label="Oyunu seç">
+      <div class="modes" role="group" aria-label="Oyun türü" id="modes"></div>
+      <div class="opts">
+        <label>Seviye <select id="level"><option value="A1">A1</option><option value="A2">A2</option></select></label>
+        <label id="tense-wrap" hidden>Zaman <select id="tense"><option value="pres">Şimdiki zaman</option><option value="past">Geçmiş zaman</option></select></label>
+      </div>
+      <p class="how" id="how"></p>
+      <button class="btn primary big-btn" id="go" type="button">▶ Başla</button>
+      <p class="best" id="best"></p>
+    </section>
+
+    <section class="play-card" id="play" hidden aria-live="polite">
+      <div class="play-top"><span id="score">0 puan</span><span id="combo"></span><span id="sec">60 sn</span></div>
+      <div class="play-time"><span id="time"></span></div>
+      <p class="play-word" id="word" lang="de"></p>
+      <p class="play-tr" id="tr"></p>
+      <div class="play-btns" id="btns"></div>
+      <p class="play-fb" id="fb" role="status"></p>
+    </section>
+
+    <section class="play-card" id="end" hidden>
+      <h2 id="end-title"></h2>
+      <p id="end-line"></p>
+      <p class="beat" id="beat" hidden></p>
+      <div class="share-row">
+        <p><b>Arkadaşına meydan oku</b></p>
+        <div class="share-btns" id="share"></div>
+        <p class="small muted" id="copied" role="status"></p>
+      </div>
+      <details class="mistakes" id="mistakes-box" hidden><summary>Yanlış bildiklerin</summary><ul id="mistakes"></ul></details>
+      <div class="end-btns">
+        <button class="btn primary" id="again" type="button">↻ Tekrar oyna</button>
+        <button class="btn ghost" id="menu" type="button">Başka tür seç</button>
+      </div>
+      <div class="cta-card">
+        <p><b>Bu oyun Sprachbrücke'nin bir parçası.</b> Ücretsiz Chrome eklentisi YouTube, ARD, ZDF ve DW videolarında Almanca altyazının altına Türkçesini yazar; bilmediğin kelimeleri kaydeder, kartlarla tekrar ettirir.</p>
+        <a class="btn primary" id="dl" href="./#kur">⬇ Eklentiyi ücretsiz indir</a>
+      </div>
+    </section>
+
+    <p class="small muted oyun-note">Kelimeler: gündelik Almancanın en sık kelimeleri (A1 ≈ ilk 800, A2 ≈ ilk 2000), anlamlar ve biçimler Vikisözlük'ten. Puanın yalnızca bu tarayıcıda saklanır; paylaşım bağlantısında yalnızca puan, tür ve seviye vardır.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu (YouTube)</a>.</p>
+    <p><a href="./">Ana sayfa</a> · <a href="kurulum.html">Kurulum rehberi</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a></p>
+  </div>
+</footer>
+
+<script src="assets/share.js"></script>
+<script src="assets/sb-game.js"></script>
+<script src="assets/oyun-veri.js"></script>
+<script src="assets/oyun-lib.js"></script>
+<script src="assets/oyun.js"></script>
+</body>
+</html>

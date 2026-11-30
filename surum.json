@@ -1,7 +1,7 @@
 {
-  "latest": "6.0.0",
-  "message": "Sprachbrücke 6.0: oyunda yeni tür \"fiil çekimi\" (du ___ (sehen) → siehst). Google Çeviri kesilince altyazılar beklemeden gelir; baştan sona denetimde bulunan küçük hatalar düzeltildi. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.0.0.zip",
+  "latest": "6.1.0",
+  "message": "Sprachbrücke 6.1: fiil çekiminde altı kişi ve geçmiş zaman, tekrar kartlarında resimler ve sitede telefonda da oynanan oyun (arkadaşına meydan oku). Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.1.0.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",

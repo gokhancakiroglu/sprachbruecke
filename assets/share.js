@@ -10,7 +10,8 @@
 
   const enc = encodeURIComponent;
 
-  function links(url, text) {
+  // subject (6.1): the e-mail subject; the game page uses its own
+  function links(url, text, subject) {
     const u = enc(url);
     const t = enc(text);
     return {
@@ -18,7 +19,7 @@
       telegram: `https://t.me/share/url?url=${u}&text=${t}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
       x: `https://x.com/intent/post?text=${t}&url=${u}`,
-      email: `mailto:?subject=${enc('Almanca öğrenmek için ücretsiz bir eklenti: Sprachbrücke')}&body=${enc(`${text}\n\n${url}`)}`,
+      email: `mailto:?subject=${enc(subject || 'Almanca öğrenmek için ücretsiz bir eklenti: Sprachbrücke')}&body=${enc(`${text}\n\n${url}`)}`,
     };
   }
 
