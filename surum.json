@@ -1,7 +1,7 @@
 {
-  "latest": "5.5.0",
-  "message": "Sprachbrücke 5.5: artık ARD ve ZDF Mediathek'te de çalışıyor! Altyazılı haberlerde, belgesellerde ve dizilerde çift altyazı ve kelime penceresi. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.5.0.zip",
+  "latest": "5.6.0",
+  "message": "Sprachbrücke 5.6: yeni 📅 Ayın özeti (geçen ayın kelimeleri, tekrarları, izleme süresi ve paylaşılabilir görsel). Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.6.0.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz."

@@ -32,6 +32,11 @@
   .btn.heart { background: #d6336c; color: #ffffff; }
   [hidden] { display: none !important; }
   .support-card { border-color: #d6336c; }
+  .goal { margin-top: 16px; }
+  .goal-bar { height: 10px; border-radius: 6px; background: rgba(127, 127, 127, .2); overflow: hidden; }
+  .goal-bar span { display: block; height: 100%; width: 0; background: #d6336c; border-radius: 6px; }
+  .goal p, .thanks p { margin: 6px 0 0; font-size: 14px; }
+  .thanks { margin-top: 14px; }
   button.btn { border: 0; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
   button.btn:disabled { opacity: .6; cursor: default; }
   .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px;
@@ -64,7 +69,7 @@
 
   <section class="card">
     <div class="download">
-      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.5.0/Sprachbruecke-5.5.0.zip">⬇ İndir · sürüm <span id="ver">5.5.0</span></a>
+      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.6.0/Sprachbruecke-5.6.0.zip">⬇ İndir · sürüm <span id="ver">5.6.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
       <a id="support-top" class="btn heart" href="#" target="_blank" rel="noopener" hidden>❤️ Destek ol</a>
     </div>
@@ -76,6 +81,9 @@
     <h2 style="margin-top:0">❤️ Sprachbrücke'ye destek ol</h2>
     <p id="support-text" style="margin:0 0 14px">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak isterseniz tek seferlik ya da aylık destek olabilirsiniz.</p>
     <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
+    <!-- 5.6: supporter goal and thank-you names, typed by the owner into surum.json -->
+    <div id="goal" class="goal" hidden><div class="goal-bar"><span id="goal-fill"></span></div><p id="goal-text"></p></div>
+    <div id="thanks" class="thanks" hidden><b>Teşekkürler 💛</b><p id="thanks-names"></p></div>
   </section>
 
   <h2>Neler yapar?</h2>
@@ -87,6 +95,7 @@
     <li><b>Dinleme, dikte, gölgeleme</b>Altyazıyı bulanıklaştır, duyduğunu yaz, cümleyi söyle ve kontrol et.</li>
     <li><b>Kelime tekrarı</b>Kaydettiğin kelimeler kartlarla, video karesiyle; günlük hatırlatma ve telefonda tekrar.</li>
     <li><b>Sınav modu</b>A1–C1 sınav seviyeni ve tarihini seç: günlük kelime planı, ilerleme yüzdesi, önce sınav kelimeleri.</li>
+    <li><b>📅 Ayın özeti</b>Her ayın başında geçen ayın kelimeleri, tekrarları ve izleme süresi; hikâye boyutunda paylaşılabilir görsel.</li>
     <li><b>📺 ARD ve ZDF Mediathek</b>Alman televizyonunun altyazılı haberlerinde, belgesellerinde ve dizilerinde de çift altyazı ve kelime penceresi.</li>
     <li><b>🎮 Artikel oyunu</b>60 saniyede der, die, das: seri bonusu, rekor, yanlışların tekrar kartı olur.</li>
     <li><b>Hata bildir, öneri gönder</b>Yanlış bir anlam mı gördün? Kelime penceresinden tek tıkla bildir.</li>
@@ -163,6 +172,22 @@
         $('support-top').hidden = false;
         if (typeof d.support.text === 'string' && d.support.text.trim()) $('support-text').textContent = d.support.text.trim().slice(0, 120);
         $('support').hidden = false;
+        // 5.6: goal "Bu ayın hedefi: 20 destekçi · şu an 7" (same rules as the extension's notice.js)
+        const g = d.support.goal;
+        const whole = (n, min) => Number.isInteger(n) && n >= min && n <= 100000;
+        if (g && whole(g.current, 0) && whole(g.target, 1)) {
+          $('goal-fill').style.width = `${Math.min(100, Math.round((g.current / g.target) * 100))}%`;
+          const extra = typeof g.text === 'string' && g.text.trim() ? ` · ${g.text.trim().slice(0, 80)}` : '';
+          $('goal-text').textContent = `Bu ayın hedefi: ${g.target} destekçi · şu an ${g.current}${extra}`;
+          $('goal').hidden = false;
+        }
+        const names = [];
+        for (const n of Array.isArray(d.support.thanks) ? d.support.thanks : []) {
+          const name = typeof n === 'string' ? n.trim().slice(0, 40) : '';
+          if (name && !names.includes(name)) names.push(name);
+          if (names.length === 200) break;
+        }
+        if (names.length) { $('thanks-names').textContent = names.join(' · '); $('thanks').hidden = false; }
       }
     } catch (e) { /* no support link */ }
     if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
