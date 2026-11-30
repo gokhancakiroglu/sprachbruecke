@@ -3,234 +3,300 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprachbrücke by Gökhan Çakıroğlu – YouTube ile Almanca</title>
-<meta name="description" content="Ücretsiz Chrome eklentisi: YouTube'da Almanca + Türkçe çift altyazı, kelimeye tıklayınca anlam, artikel renkleri, Türkçe dilbilgisi notları, dikte ve kelime tekrarı.">
-<style>
-  :root {
-    --bg: #f6f5f1; --surface: #ffffff; --fg: #1d1d1b; --muted: #62625c; --line: #e2e0d8;
-    --accent: #b37400; --accent-soft: #fdf1d6; --accent-fg: #ffffff; --link: #0b5cad;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141412; --surface: #1f1f1c; --fg: #ecebe6; --muted: #a3a29a; --line: #34332d;
-      --accent: #ffc94d; --accent-soft: #3a2f12; --accent-fg: #1d1d1b; --link: #8ab4f8;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body { margin: 0; color: var(--fg); font: 17px/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; }
-  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
-  a { color: var(--link); }
-  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 6px; }
-  h1 small { display: block; font-size: 18px; font-weight: 500; color: var(--muted); margin-top: 6px; }
-  h2 { font-size: 21px; margin: 34px 0 10px; }
-  .lead { font-size: 19px; margin: 14px 0 0; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 22px; }
-  .download { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .installed { border-color: var(--accent); background: var(--accent-soft); }
-  .btn.heart { background: #d6336c; color: #ffffff; }
-  [hidden] { display: none !important; }
-  .support-card { border-color: #d6336c; }
-  .goal { margin-top: 16px; }
-  .goal-bar { height: 10px; border-radius: 6px; background: rgba(127, 127, 127, .2); overflow: hidden; }
-  .goal-bar span { display: block; height: 100%; width: 0; background: #d6336c; border-radius: 6px; }
-  .goal p, .thanks p { margin: 6px 0 0; font-size: 14px; }
-  .thanks { margin-top: 14px; }
-  button.btn { border: 0; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
-  button.btn:disabled { opacity: .6; cursor: default; }
-  .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px;
-    padding: 14px 24px; border-radius: 12px; text-decoration: none; }
-  .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 600; font-size: 16px; padding: 12px 18px; }
-  .muted { color: var(--muted); }
-  .small { font-size: 14px; }
-  ul.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 0; }
-  ul.features li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-  ul.features b { display: block; }
-  ol.steps li { margin: 8px 0; }
-  code { background: var(--accent-soft); border-radius: 6px; padding: 0 5px; font-size: 15px; }
-  footer { margin-top: 44px; color: var(--muted); font-size: 14px; }
-</style>
+<title>Sprachbrücke – YouTube'da Türkçe altyazıyla Almanca öğren</title>
+<meta name="description" content="Ücretsiz Chrome eklentisi: YouTube, ARD, ZDF, 3sat ve Deutsche Welle videolarında Almanca ve Türkçe altyazı, kelimeye tıklayınca anlamı, artikel renkleri, kelime tekrarı ve artikel oyunu.">
+<link rel="canonical" href="https://gokhancakiroglu.github.io/sprachbruecke/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Sprachbrücke">
+<meta property="og:url" content="https://gokhancakiroglu.github.io/sprachbruecke/">
+<meta property="og:title" content="Sprachbrücke – YouTube'da Türkçe altyazıyla Almanca">
+<meta property="og:description" content="Ücretsiz Chrome eklentisi: Almanca altyazının altında Türkçesi, kelimeye tıklayınca anlamı, artikel renkleri ve kelime tekrarı.">
+<meta property="og:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Almanca ve Türkçe altyazılı bir video; bir kelimenin anlam penceresi açık.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sprachbrücke – YouTube'da Türkçe altyazıyla Almanca">
+<meta name="twitter:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<main>
-  <h1>Sprachbrücke<small>by Gökhan Çakıroğlu · YouTube ile Almanca</small></h1>
-  <p class="lead">YouTube videolarında Almanca ve Türkçe altyazıyı alt alta gösteren, kelimeye tıklayınca o cümledeki anlamını açan ücretsiz Chrome eklentisi.
-    Hesap yok, ücret yok, reklam yok.</p>
 
-  <!-- shown when Sprachbrücke 5.1 or newer is installed in this browser (it answers this site only) -->
-  <section class="card installed" id="installed" hidden>
-    <p id="inst-text" style="margin:0"></p>
-    <div class="download" style="margin-top:12px">
-      <button id="inst-update" class="btn" type="button" hidden>⟳ Tek tıkla güncelle</button>
+<header class="top">
+  <a class="logo" href="#">Sprachbrücke</a>
+  <nav aria-label="Sayfa">
+    <a href="#nasil">Nasıl çalışır?</a>
+    <a href="#kur">Kurulum</a>
+    <a href="#tavsiye">Tavsiye et</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero ink">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>YouTube'da Almanca izle, Türkçe altyazıyla anla.</h1>
+        <p class="lead">Almanca altyazının hemen altında Türkçesi çıkar. Bir kelimeye tıklayınca o cümledeki anlamı açılır; kaydettiğin kelimeleri sonra kartlarla tekrar edersin.</p>
+        <div class="cta">
+          <a id="dl" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.8.1/Sprachbruecke-5.8.1.zip">⬇ Ücretsiz indir</a>
+          <a class="btn ghost" href="#nasil">▶ Nasıl çalışır?</a>
+          <a id="support-top" class="btn heart" href="#destek" hidden>❤️ Destek ol</a>
+        </div>
+        <p class="note">Sürüm <span id="ver">5.8.1</span> · Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır. Hesap yok, reklam yok, ücret yok.</p>
+      </div>
+
+      <div class="screen screen-hero" data-scene="hero" role="img" aria-label="Almanca ve Türkçe altyazılı bir video. İmleç bir kelimenin üzerine gelince video duruyor ve kelimenin anlamı açılıyor.">
+        <div class="scene-bg" aria-hidden="true"></div>
+        <div class="badge" aria-hidden="true">❚❚</div>
+        <div class="pop" aria-hidden="true">
+          <p class="pop-word"><i class="dot die"></i>die Arbeit</p>
+          <p class="pop-mean">iş <span class="pop-tag">bu cümlede</span></p>
+          <p class="pop-small">çoğul: die Arbeiten</p>
+        </div>
+        <div class="subs" aria-hidden="true"><p class="sub-de" lang="de">Guten Morgen! Wie geht es dir?</p><p class="sub-tr">Günaydın! Nasılsın?</p></div>
+        <div class="cursor" aria-hidden="true"></div>
+        <div class="bar" aria-hidden="true"><span class="bar-fill"></span><span class="bar-time">0:41 / 8:12</span></div>
+      </div>
     </div>
-    <p id="inst-msg" class="muted small" style="margin:10px 0 0"></p>
   </section>
 
-  <section class="card">
-    <div class="download">
-      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.8.1/Sprachbruecke-5.8.1.zip">⬇ İndir · sürüm <span id="ver">5.8.1</span></a>
-      <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
-      <a id="support-top" class="btn heart" href="#" target="_blank" rel="noopener" hidden>❤️ Destek ol</a>
+  <!-- shown when Sprachbrücke 5.1 or newer is installed in this browser (it answers this site only) -->
+  <section class="installed" id="installed" hidden>
+    <div class="wrap">
+      <p id="inst-text"></p>
+      <button id="inst-update" class="btn primary" type="button" hidden>⟳ Tek tıkla güncelle</button>
+      <p id="inst-msg" class="small"></p>
     </div>
-    <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
+  </section>
+
+  <section class="paper" id="dene">
+    <div class="wrap narrow">
+      <h2>Kendin dene</h2>
+      <p class="intro">Bu, eklentinin altyazısı. Bir kelimeye dokun ya da tıkla.</p>
+      <div class="try" id="try">
+        <p class="try-de" lang="de" id="try-de"></p>
+        <p class="try-tr">Saat yedide kalkıp işe gidiyorum.</p>
+        <div class="try-pop" id="try-pop" role="dialog" aria-live="polite" hidden>
+          <button class="try-close" type="button" aria-label="Kapat">✕</button>
+          <p class="pop-word" id="tp-word"></p>
+          <p class="pop-mean" id="tp-mean"></p>
+          <p class="pop-small" id="tp-note"></p>
+          <button class="try-say" id="tp-say" type="button" hidden>🔊 Dinle</button>
+        </div>
+      </div>
+      <p class="small muted">Eklentide her Almanca altyazılı videoda böyle çalışır; anlamlar o cümleye göre seçilir.</p>
+    </div>
+  </section>
+
+  <section class="paper" id="nasil">
+    <div class="wrap">
+      <h2>Bir video izlerken</h2>
+      <ol class="session">
+        <li>
+          <span class="tc">00:00</span>
+          <div class="step-text">
+            <h3>İzle: iki dilde altyazı</h3>
+            <p>Almanca altyazı ve hemen altında Türkçesi. Fareyi altyazıya getirince video durur; okuyup devam edersin. Yan panelde videonun bütün metni akar.</p>
+          </div>
+          <div class="screen" data-scene="pause" role="img" aria-label="Fare altyazının üzerine gelince video duruyor.">
+            <div class="scene-bg alt" aria-hidden="true"></div>
+            <div class="badge" aria-hidden="true">❚❚</div>
+            <div class="subs" aria-hidden="true"><p class="sub-de" lang="de">Wir treffen uns morgen am Bahnhof.</p><p class="sub-tr">Yarın garda buluşuyoruz.</p></div>
+            <div class="cursor" aria-hidden="true"></div>
+          </div>
+        </li>
+        <li>
+          <span class="tc">00:14</span>
+          <div class="step-text">
+            <h3>Dokun: kelimenin anlamı</h3>
+            <p>Bir kelimeye tıkla: o cümledeki anlamı, temel biçimi, çoğulu, seviyesi (≈A1 … C1) ve Türkçe dilbilgisi notu açılır. Ayrılabilen fiilleri de tanır: "stehe … auf" → aufstehen.</p>
+          </div>
+          <div class="screen" data-scene="popup" role="img" aria-label="Bir kelimeye tıklanınca anlam penceresi açılıyor.">
+            <div class="scene-bg" aria-hidden="true"></div>
+            <div class="pop" aria-hidden="true">
+              <p class="pop-word">aufstehen</p>
+              <p class="pop-mean">kalkmak, ayağa kalkmak <span class="pop-tag">bu cümlede</span></p>
+              <p class="pop-small">ayrılabilen fiil: stehe … auf · ≈A1</p>
+            </div>
+            <div class="subs" aria-hidden="true"><p class="sub-de" lang="de">Ich <span class="hl">stehe</span> um sieben Uhr <span class="hl">auf</span>.</p><p class="sub-tr">Saat yedide kalkıyorum.</p></div>
+            <div class="cursor" aria-hidden="true"></div>
+          </div>
+        </li>
+        <li>
+          <span class="tc">00:31</span>
+          <div class="step-text">
+            <h3>Gör: der, die, das renkleri</h3>
+            <p>İsimlerin önünde renkli bir nokta: mavi der, kırmızı die, yeşil das. Artikeli ezberlemeden, her videoda tekrar tekrar görerek öğrenirsin.</p>
+          </div>
+          <div class="screen" data-scene="colors" role="img" aria-label="İsimlerin önünde mavi, kırmızı ve yeşil noktalar beliriyor.">
+            <div class="scene-bg alt" aria-hidden="true"></div>
+            <div class="subs" aria-hidden="true"><p class="sub-de" lang="de"><i class="dot der"></i>Der Mann kauft <i class="dot das"></i>das Brot für <i class="dot die"></i>die Kinder.</p><p class="sub-tr">Adam çocuklar için ekmek alıyor.</p></div>
+            <div class="legend" aria-hidden="true"><span><i class="dot der"></i>der</span><span><i class="dot die"></i>die</span><span><i class="dot das"></i>das</span></div>
+          </div>
+        </li>
+        <li>
+          <span class="tc">01:02</span>
+          <div class="step-text">
+            <h3>Kaydet: kendi kelime listen</h3>
+            <p>☆ ile kaydettiğin kelime, cümlesi ve videonun o anıyla birlikte saklanır. Sonra tek tıkla o cümleye dönüp yeniden dinleyebilirsin.</p>
+          </div>
+          <div class="screen" data-scene="save" role="img" aria-label="Kelime kaydediliyor ve kelime listesi bir artıyor.">
+            <div class="scene-bg" aria-hidden="true"></div>
+            <div class="pop" aria-hidden="true">
+              <p class="pop-word"><i class="dot der"></i>der Termin</p>
+              <p class="pop-mean">randevu <span class="pop-tag">bu cümlede</span></p>
+              <p class="pop-save"><span class="star">☆ Kaydet</span></p>
+            </div>
+            <div class="counter" aria-hidden="true">Kelimelerim <b>15</b></div>
+            <div class="subs" aria-hidden="true"><p class="sub-de" lang="de">Ich habe morgen einen Termin.</p><p class="sub-tr">Yarın randevum var.</p></div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ink" id="sonra">
+    <div class="wrap">
+      <h2>Videodan sonra</h2>
+      <div class="feature">
+        <figure class="shot"><img src="assets/ekran-tekrar.png" width="888" height="620" loading="lazy" alt="Tekrar sayfası: 'Termin' kelimesinin artikeli soruluyor, der, die, das düğmeleri."></figure>
+        <div class="feature-text">
+          <h3>Kelime tekrarı</h3>
+          <p>Kaydettiğin kelimeler kartlarla sorulur: anlamı, artikeli, cümlenin boşluğu ya da kendi sesinle söylemen. Hangi kelimenin ne zaman sorulacağını eklenti kendi hesaplar; unuttuklarını daha sık sorar.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <figure class="shot"><img src="assets/ekran-ozet.png" width="888" height="560" loading="lazy" alt="Ayın özeti kartı: yeni kelimeler, tekrarlar, test cevapları ve izleme süresi."></figure>
+        <div class="feature-text">
+          <h3>Ayın özeti ve ilerleme</h3>
+          <p>Her ayın başında geçen ayın özeti: kaç kelime öğrendin, ne kadar Almanca izledin. Günlük hedef ve seri, haftalık görünüm; paylaşmak için hikâye boyutunda bir görsel.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="screen game" data-scene="game" role="img" aria-label="Artikel oyunu: kelimeler geliyor, doğru artikel seçiliyor, puan artıyor.">
+          <p class="game-top" aria-hidden="true"><span>⏱ <b class="g-time">0:48</b></span><span>🔥 seri <b class="g-streak">3</b></span><span>puan <b class="g-score">40</b></span></p>
+          <p class="game-word" aria-hidden="true">___ <span class="g-noun">Bahnhof</span></p>
+          <div class="game-btns" aria-hidden="true"><span class="g-btn" data-a="der">der</span><span class="g-btn" data-a="die">die</span><span class="g-btn" data-a="das">das</span></div>
+        </div>
+        <div class="feature-text">
+          <h3>Artikel oyunu</h3>
+          <p>60 saniyede olabildiğince çok ismin artikelini bul. Üst üste doğru cevaplar puanı katlar; yanlışların sonunda tekrar kartı olur. Seviyeni seç ya da kendi kelimelerinle oyna.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <figure class="shot"><img src="assets/ekran-paketler.png" width="888" height="800" loading="lazy" alt="Sınav hazırlığı: A2 sınavı, sınav tarihi, günlük kelime planı ve konu paketleri."></figure>
+        <div class="feature-text">
+          <h3>Sınav hazırlığı ve 22.000 sık kelime</h3>
+          <p>A1'den C1'e sınav seviyeni ve tarihini seç: eklenti günlük kelime planı yapar ve sınav kelimelerini önce sorar. Gündelik Almancanın en sık 22.000 kelimesi ve 15 konu paketi hazır.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="screen" data-scene="dict" role="img" aria-label="Dikte: altyazı bulanık, duyulan cümle yazılıyor ve doğru çıkıyor.">
+          <div class="scene-bg alt" aria-hidden="true"></div>
+          <div class="subs" aria-hidden="true"><p class="sub-de blur" lang="de">Ich habe heute keine Lust.</p></div>
+          <div class="dict-box" aria-hidden="true"><span class="dict-typed"></span><span class="dict-caret"></span><span class="dict-ok">✓ Doğru!</span></div>
+        </div>
+        <div class="feature-text">
+          <h3>Dinleme ve dikte</h3>
+          <p>Altyazıyı bulanıklaştır ve yalnızca kulağınla anla; dikte modunda her cümleden sonra duyduğunu yaz, eklenti kontrol etsin. Cümleyi yavaşlat, tekrar tekrar çal.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <figure class="shot"><img src="assets/ekran-ilerleme.png" width="888" height="900" loading="lazy" alt="İlerleme sayfası: günlük seri, izleme süresi, bilinen kelimeler, haftalık görünüm ve aylık özet."></figure>
+        <div class="feature-text">
+          <h3>Her şey senin bilgisayarında</h3>
+          <p>Hesap açmazsın. Kelimelerin, ilerlemen ve ayarların yalnızca kendi tarayıcında saklanır; istersen yedek dosyası alır, telefonuna tekrar dosyası gönderirsin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="nerede">
+    <div class="wrap">
+      <h2>Nerelerde çalışır?</h2>
+      <ul class="places">
+        <li><b>YouTube</b><span>Almanca altyazısı olan her video; otomatik altyazılarda da.</span></li>
+        <li><b>ARD Mediathek</b><span>Haberler, belgeseller, diziler; ör. "tagesschau in Einfacher Sprache".</span></li>
+        <li><b>ZDF ve 3sat</b><span>Altyazı, videoyu başlatınca yüklenir.</span></li>
+        <li><b>Deutsche Welle</b><span>Almanca öğrenenler için dersler: "Nicos Weg", A1–B1. Her ülkeden açılır.</span></li>
+        <li><b>Haber siteleri</b><span>Okuma modu: Almanca bir yazıda kelimeye çift tıkla, anlamı açılsın.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="paper" id="sss">
+    <div class="wrap narrow">
+      <h2>Sık sorulanlar</h2>
+      <details><summary>Ücretsiz mi?</summary><p>Evet, tamamen ücretsiz ve reklamsız; ücretli sürümü yok. Beğenen gönüllü olarak destek olabilir.</p></details>
+      <details><summary>Telefonda çalışır mı?</summary><p>Hayır, eklenti bilgisayarda çalışır: Windows, Mac ya da Linux'ta Chrome, Edge, Brave veya Opera. Kaydettiğin kelimeleri telefonda çalışmak için bir tekrar dosyası indirebilirsin.</p></details>
+      <details><summary>Hangi seviyeler için?</summary><p>A1'den C1'e. Yeni başlayanlar Türkçe satıra daha çok bakar; ilerleyenler Türkçeyi kapatıp yalnızca bilmediği kelimelere tıklar.</p></details>
+      <details><summary>Güvenli mi? Verilerim nereye gidiyor?</summary><p>Hesap, kayıt ya da izleme yok. Kelimelerin ve ilerlemen yalnızca kendi tarayıcında saklanır. Çeviri için yalnızca çevrilecek metin Google Çeviri'ye, artikel ve anlamlar için yalnızca kelime Vikisözlük'e gider. Ayrıntılar: <a href="datenschutz.html">Datenschutzerklärung</a>.</p></details>
+      <details><summary>Çeviriler doğru mu?</summary><p>Çeviriler makine çevirisidir, ara sıra yanlış olabilir. Yanlış bir anlam görürsen kelime penceresinden tek tıkla bildir; düzeltmeler herkesin eklentisine gelir.</p></details>
+      <details><summary>Neden Chrome Web Store'da değil?</summary><p>Eklenti doğrudan bu siteden dağıtılıyor; kurulum birkaç dakika sürer. Yeni sürümler eklentinin içinden tek tıkla gelir.</p></details>
+    </div>
+  </section>
+
+  <section class="ink" id="kur">
+    <div class="wrap narrow">
+      <h2>Kurulum</h2>
+      <ol class="steps">
+        <li><b>İndir</b> düğmesiyle zip dosyasını indir, <b>"Tümünü ayıkla"</b> ile aç ve klasörü kalıcı bir yere koy (ör. Belgeler).</li>
+        <li>Chrome'da adres çubuğuna <code>chrome://extensions</code> yaz.</li>
+        <li>Sağ üstten <b>Geliştirici modu</b>nu aç.</li>
+        <li><b>Paketlenmemiş öğe yükle</b>ye bas ve klasörün içindeki <code>sprachbruecke</code> klasörünü seç. Sonra YouTube'da Almanca altyazılı bir video aç.</li>
+      </ol>
+      <div class="cta">
+        <a id="dl2" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.8.1/Sprachbruecke-5.8.1.zip">⬇ Ücretsiz indir</a>
+        <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
+      </div>
+      <p class="small">Zaten kurulu mu? Yeni sürüm çıktığında YouTube'daki şeritte ve bu sayfanın üstünde <b>⟳ Tek tıkla güncelle</b> çıkar; kelimelerin korunur.</p>
+    </div>
   </section>
 
   <!-- shown when surum.json has a support link (5.3) -->
-  <section class="card support-card" id="support" hidden>
-    <h2 style="margin-top:0">❤️ Sprachbrücke'ye destek ol</h2>
-    <p id="support-text" style="margin:0 0 14px">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak isterseniz tek seferlik ya da aylık destek olabilirsiniz.</p>
-    <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
-    <!-- 5.6: supporter goal and thank-you names, typed by the owner into surum.json -->
-    <div id="goal" class="goal" hidden><div class="goal-bar"><span id="goal-fill"></span></div><p id="goal-text"></p></div>
-    <div id="thanks" class="thanks" hidden><b>Teşekkürler 💛</b><p id="thanks-names"></p></div>
+  <section class="paper support" id="destek" hidden>
+    <div class="wrap narrow">
+      <h2>Sprachbrücke'ye destek ol</h2>
+      <p id="support-text">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak istersen tek seferlik ya da aylık destek olabilirsin.</p>
+      <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
+      <div id="goal" class="goal" hidden><div class="goal-bar"><span id="goal-fill"></span></div><p id="goal-text"></p></div>
+      <div id="thanks" class="thanks" hidden><p><b>Teşekkürler 💛</b></p><p id="thanks-names"></p></div>
+    </div>
   </section>
 
-  <h2>Neler yapar?</h2>
-  <ul class="features">
-    <li><b>Çift altyazı</b>Almanca ve Türkçe alt alta; fare altyazıya gelince video durur.</li>
-    <li><b>Kelimeye tıkla</b>O cümledeki anlamı, artikeli, çekimi, örnek cümleler ve seviyesi (≈A1 … ≈C1).</li>
-    <li><b>Artikel renkleri</b>İsimlerin önünde renkli nokta: mavi der, kırmızı die, yeşil das.</li>
-    <li><b>Türkçe dilbilgisi notları</b>Perfekt, yan cümle, modal fiil, edat + hal Türkçeyle karşılaştırılarak.</li>
-    <li><b>Dinleme, dikte, gölgeleme</b>Altyazıyı bulanıklaştır, duyduğunu yaz, cümleyi söyle ve kontrol et.</li>
-    <li><b>Kelime tekrarı</b>Kaydettiğin kelimeler kartlarla, video karesiyle; günlük hatırlatma ve telefonda tekrar.</li>
-    <li><b>Sınav modu</b>A1–C1 sınav seviyeni ve tarihini seç: günlük kelime planı, ilerleme yüzdesi, önce sınav kelimeleri.</li>
-    <li><b>✓ Düzeltilmiş anlamlar</b>Bildirilen yanlış anlamlar düzeltilir ve herkesin kelime penceresinde görünür; Google Çeviri'ye ulaşılamazsa Chrome'un kendi çevirmeni devreye girer.</li>
-    <li><b>📅 Ayın özeti</b>Her ayın başında geçen ayın kelimeleri, tekrarları ve izleme süresi; hikâye boyutunda paylaşılabilir görsel.</li>
-    <li><b>📺 ARD, ZDF, 3sat ve Deutsche Welle</b>Alman televizyonunun altyazılı haberlerinde, belgesellerinde ve dizilerinde, ayrıca DW'nin Almanca derslerinde ("Nicos Weg") de çift altyazı ve kelime penceresi.</li>
-    <li><b>🎮 Artikel oyunu</b>60 saniyede der, die, das: seri bonusu, rekor, yanlışların tekrar kartı olur.</li>
-    <li><b>Hata bildir, öneri gönder</b>Yanlış bir anlam mı gördün? Kelime penceresinden tek tıkla bildir.</li>
-    <li><b>22.000 sık kelime</b>Gündelik Almancanın kelimeleri, en sıktan başlayarak 100'lük paketlerle; 15 konu paketi.</li>
-    <li><b>Deyimler ve kısa test</b>Yaygın deyimler işaretlenir; video bitince o videodan 5 soru.</li>
-    <li><b>Web'de okuma modu</b>Almanca bir haberde kelimeye çift tıklayınca anlamı.</li>
-  </ul>
+  <section class="paper share" id="tavsiye">
+    <div class="wrap narrow">
+      <h2>Bir arkadaşına öner</h2>
+      <p class="intro">Almanca öğrenen birini tanıyor musun? Bağlantıyı gönder; bilgisayarında birkaç dakikada kurar.</p>
+      <div class="share-btns" id="share-btns">
+        <a class="sh wa" data-k="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="sh tg" data-k="telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+        <a class="sh fb" data-k="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <a class="sh xx" data-k="x" href="#" target="_blank" rel="noopener">X</a>
+        <a class="sh em" data-k="email" href="#">E-posta</a>
+        <button class="sh native" id="share-native" type="button" hidden>Paylaş…</button>
+      </div>
+      <div class="share-text">
+        <p id="share-msg"></p>
+        <button class="btn ghost" id="share-copy" type="button">Metni ve bağlantıyı kopyala</button>
+        <p class="small" id="share-copied" role="status"></p>
+      </div>
+    </div>
+  </section>
 
-
-  <h2>Nasıl kurulur?</h2>
-  <ol class="steps">
-    <li>Yukarıdaki <b>İndir</b> düğmesiyle zip dosyasını indirin ve <b>"Tümünü ayıkla"</b> ile açın. Klasörü kalıcı bir yere koyun (örn. Belgeler) ve sonra silmeyin.</li>
-    <li>Chrome'da adres çubuğuna <code>chrome://extensions</code> yazın.</li>
-    <li>Sağ üstten <b>"Geliştirici modu"</b>nu açın.</li>
-    <li><b>"Paketlenmemiş öğe yükle"</b>ye basın ve klasörün içindeki <code>sprachbruecke</code> klasörünü seçin.</li>
-    <li>YouTube'da Almanca altyazılı bir video açın.</li>
-  </ol>
-  <p class="muted small">Ayrıntılı ve resimli anlatım: <a href="kurulum.html">kurulum rehberi</a>.</p>
-
-  <h2>Zaten kurulu mu?</h2>
-  <p>Eklentiyi kaldırmayın, kelimeleriniz korunur. <b>5.1 ve sonrası:</b> yeni sürüm çıktığında bu sayfanın üstünde ve YouTube'daki
-    <b>"Sprachbrücke … hazır"</b> şeridinde <b>⟳ Tek tıkla güncelle</b> düğmesi çıkar. İlk seferde Chrome, eklentinin klasörünü seçmenizi
-    ve dosyaları düzenlemeye izin vermenizi ister; sonrası tek tık.</p>
-  <p class="muted small"><b>5.0 ve öncesi (bir kereye mahsus):</b> şeritteki <b>İndir</b>'e basın, zip'teki <code>sprachbruecke</code> klasörünün
-    içindekileri eski klasörün üzerine kopyalayın ve <b>Güncellemeyi etkinleştir</b>'e basın.</p>
-
-  <h2>Gizlilik</h2>
-  <p class="small">Hesap, kayıt ya da izleme yoktur. Kelimeleriniz ve ilerlemeniz yalnızca kendi tarayıcınızda saklanır. Çeviri için yalnızca çevrilecek metin
-    Google Çeviri'ye, artikel ve Türkçe karşılıklar için yalnızca kelime Vikisözlük'e gider. Eklenti yeni sürüm olup olmadığını bu sitedeki küçük bir dosyadan öğrenir;
-    sizinle ilgili hiçbir bilgi gönderilmez.</p>
-
-  <footer>
-    Hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu (YouTube)</a> ·
-    Çeviriler makine çevirisidir; ara sıra yanlış olabilir.<br>
-    <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a>
-  </footer>
 </main>
-<script>
-(() => {
-  // Sprachbrücke's fixed id (manifest "key"); from 5.1 on it answers this site: installed version, open the update page
-  const EXT_ID = 'pkgpdckcgcajebkfidjgajphanhgmalf';
-  const RELEASES = 'https://github.com/gokhancakiroglu/sprachbruecke/releases';
-  const $ = (id) => document.getElementById(id);
-  const ask = (msg) => new Promise((resolve) => {
-    try {
-      if (!(window.chrome && chrome.runtime && chrome.runtime.sendMessage)) { resolve(null); return; }
-      chrome.runtime.sendMessage(EXT_ID, msg, (r) => { void chrome.runtime.lastError; resolve(r || null); });
-    } catch (e) { resolve(null); }
-  });
-  const newer = (a, b) => {
-    const x = String(a).split('.').map(Number);
-    const y = String(b).split('.').map(Number);
-    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-    return false;
-  };
-  const file = fetch('surum.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
-  Promise.all([file, ask({ type: 'hello' })]).then(([d, me]) => {
-    const ok = d && /^\d+(\.\d+){0,3}$/.test(d.latest || '') && /^https:\/\//.test(d.url || '');
-    // the download button points at the newest version announced in surum.json, as a GitHub release
-    // file (GitHub counts its downloads: istatistik.html). The one-click update keeps using d.url.
-    if (ok) {
-      $('ver').textContent = d.latest;
-      $('dl').href = `${RELEASES}/download/v${d.latest}/Sprachbruecke-${d.latest}.zip`;
-    }
-    // "❤️ Destek ol": only a known payment site, over https (same rule as the extension)
-    try {
-      const u = d && d.support && new URL(d.support.url);
-      const known = u && u.protocol === 'https:' && (/^(www\.)?(ko-fi\.com|steadyhq\.com|patreon\.com|buymeacoffee\.com|paypal\.com|paypal\.me)$/.test(u.hostname)
-        || (u.hostname === 'github.com' && /^\/sponsors\//.test(u.pathname)));
-      if (known) {
-        $('support-link').href = u.href;
-        $('support-top').href = u.href;
-        $('support-top').hidden = false;
-        if (typeof d.support.text === 'string' && d.support.text.trim()) $('support-text').textContent = d.support.text.trim().slice(0, 120);
-        $('support').hidden = false;
-        // 5.6: goal "Bu ayın hedefi: 20 destekçi · şu an 7" (same rules as the extension's notice.js)
-        const g = d.support.goal;
-        const whole = (n, min) => Number.isInteger(n) && n >= min && n <= 100000;
-        if (g && whole(g.current, 0) && whole(g.target, 1)) {
-          $('goal-fill').style.width = `${Math.min(100, Math.round((g.current / g.target) * 100))}%`;
-          const extra = typeof g.text === 'string' && g.text.trim() ? ` · ${g.text.trim().slice(0, 80)}` : '';
-          $('goal-text').textContent = `Bu ayın hedefi: ${g.target} destekçi · şu an ${g.current}${extra}`;
-          $('goal').hidden = false;
-        }
-        // names (plain text) and, since 5.7, an optional Instagram handle shown as a link
-        const handle = (v) => {
-          let s = typeof v === 'string' ? v.trim() : '';
-          const m = /^https:\/\/(?:www\.)?instagram\.com\/([^/?#]+)\/?(?:[?#].*)?$/i.exec(s);
-          if (m) s = m[1];
-          s = s.replace(/^@/, '');
-          return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : '';
-        };
-        const people = [];
-        for (const n of Array.isArray(d.support.thanks) ? d.support.thanks : []) {
-          const e = typeof n === 'string' ? { name: n } : n && typeof n === 'object' ? n : {};
-          const name = typeof e.name === 'string' ? e.name.trim().slice(0, 40) : '';
-          if (name && !people.some((p) => p.name === name)) people.push({ name, ig: handle(e.instagram) });
-          if (people.length === 200) break;
-        }
-        if (people.length) {
-          const box = $('thanks-names');
-          people.forEach((p, i) => {
-            if (i) box.append(' · ');
-            box.append(p.name);
-            if (p.ig) {
-              const a = Object.assign(document.createElement('a'), { href: `https://www.instagram.com/${p.ig}/`, target: '_blank', rel: 'noopener noreferrer', textContent: `@${p.ig}` });
-              box.append(' ', a);
-            }
-          });
-          $('thanks').hidden = false;
-        }
-      }
-    } catch (e) { /* no support link */ }
-    if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
-    $('installed').hidden = false;
-    if (ok && newer(d.latest, me.version)) {
-      $('inst-text').textContent = '';
-      $('inst-text').append('Bu bilgisayarda Sprachbrücke ', Object.assign(document.createElement('b'), { textContent: me.version }),
-        ' kurulu. Yeni sürüm ', Object.assign(document.createElement('b'), { textContent: d.latest }), ' hazır.');
-      $('inst-update').hidden = false;
-      $('inst-update').addEventListener('click', async () => {
-        $('inst-update').disabled = true;
-        const r = await ask({ type: 'openUpdate' });
-        $('inst-msg').textContent = r && r.ok
-          ? 'Eklentinin güncelleme sayfası yeni sekmede açıldı: orada "⟳ Tek tıkla güncelle"ye basın.'
-          : 'Eklentiye ulaşılamadı. Sayfayı yenileyip yeniden deneyin ya da YouTube\'daki şeridi kullanın.';
-        $('inst-update').disabled = false;
-      });
-    } else {
-      $('inst-text').textContent = `✓ Bu bilgisayarda en yeni sürüm kurulu (${me.version}).`;
-    }
-  });
-})();
-</script>
+<footer class="foot">
+  <div class="wrap">
+    <p>Hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu (YouTube)</a>. Çeviriler makine çevirisidir; ara sıra yanlış olabilir.</p>
+    <p><a href="kurulum.html">Kurulum rehberi</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a></p>
+  </div>
+</footer>
+
+<script src="assets/share.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
