@@ -69,7 +69,7 @@
 
   <section class="card">
     <div class="download">
-      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.6.0/Sprachbruecke-5.6.0.zip">⬇ İndir · sürüm <span id="ver">5.6.0</span></a>
+      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.7.0/Sprachbruecke-5.7.0.zip">⬇ İndir · sürüm <span id="ver">5.7.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
       <a id="support-top" class="btn heart" href="#" target="_blank" rel="noopener" hidden>❤️ Destek ol</a>
     </div>
@@ -95,6 +95,7 @@
     <li><b>Dinleme, dikte, gölgeleme</b>Altyazıyı bulanıklaştır, duyduğunu yaz, cümleyi söyle ve kontrol et.</li>
     <li><b>Kelime tekrarı</b>Kaydettiğin kelimeler kartlarla, video karesiyle; günlük hatırlatma ve telefonda tekrar.</li>
     <li><b>Sınav modu</b>A1–C1 sınav seviyeni ve tarihini seç: günlük kelime planı, ilerleme yüzdesi, önce sınav kelimeleri.</li>
+    <li><b>✓ Düzeltilmiş anlamlar</b>Bildirilen yanlış anlamlar düzeltilir ve herkesin kelime penceresinde görünür; Google Çeviri'ye ulaşılamazsa Chrome'un kendi çevirmeni devreye girer.</li>
     <li><b>📅 Ayın özeti</b>Her ayın başında geçen ayın kelimeleri, tekrarları ve izleme süresi; hikâye boyutunda paylaşılabilir görsel.</li>
     <li><b>📺 ARD ve ZDF Mediathek</b>Alman televizyonunun altyazılı haberlerinde, belgesellerinde ve dizilerinde de çift altyazı ve kelime penceresi.</li>
     <li><b>🎮 Artikel oyunu</b>60 saniyede der, die, das: seri bonusu, rekor, yanlışların tekrar kartı olur.</li>
@@ -181,13 +182,33 @@
           $('goal-text').textContent = `Bu ayın hedefi: ${g.target} destekçi · şu an ${g.current}${extra}`;
           $('goal').hidden = false;
         }
-        const names = [];
+        // names (plain text) and, since 5.7, an optional Instagram handle shown as a link
+        const handle = (v) => {
+          let s = typeof v === 'string' ? v.trim() : '';
+          const m = /^https:\/\/(?:www\.)?instagram\.com\/([^/?#]+)\/?(?:[?#].*)?$/i.exec(s);
+          if (m) s = m[1];
+          s = s.replace(/^@/, '');
+          return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : '';
+        };
+        const people = [];
         for (const n of Array.isArray(d.support.thanks) ? d.support.thanks : []) {
-          const name = typeof n === 'string' ? n.trim().slice(0, 40) : '';
-          if (name && !names.includes(name)) names.push(name);
-          if (names.length === 200) break;
+          const e = typeof n === 'string' ? { name: n } : n && typeof n === 'object' ? n : {};
+          const name = typeof e.name === 'string' ? e.name.trim().slice(0, 40) : '';
+          if (name && !people.some((p) => p.name === name)) people.push({ name, ig: handle(e.instagram) });
+          if (people.length === 200) break;
         }
-        if (names.length) { $('thanks-names').textContent = names.join(' · '); $('thanks').hidden = false; }
+        if (people.length) {
+          const box = $('thanks-names');
+          people.forEach((p, i) => {
+            if (i) box.append(' · ');
+            box.append(p.name);
+            if (p.ig) {
+              const a = Object.assign(document.createElement('a'), { href: `https://www.instagram.com/${p.ig}/`, target: '_blank', rel: 'noopener noreferrer', textContent: `@${p.ig}` });
+              box.append(' ', a);
+            }
+          });
+          $('thanks').hidden = false;
+        }
       }
     } catch (e) { /* no support link */ }
     if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
