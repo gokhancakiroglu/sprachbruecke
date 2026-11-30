@@ -61,7 +61,7 @@
 
   <section class="card">
     <div class="download">
-      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.2.0/Sprachbruecke-5.2.0.zip">⬇ İndir · sürüm <span id="ver">5.2.0</span></a>
+      <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.3.0/Sprachbruecke-5.3.0.zip">⬇ İndir · sürüm <span id="ver">5.3.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
     </div>
     <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
@@ -76,10 +76,18 @@
     <li><b>Dinleme, dikte, gölgeleme</b>Altyazıyı bulanıklaştır, duyduğunu yaz, cümleyi söyle ve kontrol et.</li>
     <li><b>Kelime tekrarı</b>Kaydettiğin kelimeler kartlarla, video karesiyle; günlük hatırlatma ve telefonda tekrar.</li>
     <li><b>Sınav modu</b>A1–C1 sınav seviyeni ve tarihini seç: günlük kelime planı, ilerleme yüzdesi, önce sınav kelimeleri.</li>
+    <li><b>Hata bildir, öneri gönder</b>Yanlış bir anlam mı gördün? Kelime penceresinden tek tıkla bildir.</li>
     <li><b>22.000 sık kelime</b>Gündelik Almancanın kelimeleri, en sıktan başlayarak 100'lük paketlerle; 15 konu paketi.</li>
     <li><b>Deyimler ve kısa test</b>Yaygın deyimler işaretlenir; video bitince o videodan 5 soru.</li>
     <li><b>Web'de okuma modu</b>Almanca bir haberde kelimeye çift tıklayınca anlamı.</li>
   </ul>
+
+  <!-- shown when surum.json has a support link (5.3) -->
+  <section class="card" id="support" hidden>
+    <h2 style="margin-top:0">❤️ Destek ol</h2>
+    <p id="support-text" style="margin:0 0 14px">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak isterseniz tek seferlik ya da aylık destek olabilirsiniz.</p>
+    <a id="support-link" class="btn" href="#" target="_blank" rel="noopener">Destek ol</a>
+  </section>
 
   <h2>Nasıl kurulur?</h2>
   <ol class="steps">
@@ -136,6 +144,17 @@
       $('ver').textContent = d.latest;
       $('dl').href = `${RELEASES}/download/v${d.latest}/Sprachbruecke-${d.latest}.zip`;
     }
+    // "❤️ Destek ol": only a known payment site, over https (same rule as the extension)
+    try {
+      const u = d && d.support && new URL(d.support.url);
+      const known = u && u.protocol === 'https:' && (/^(www\.)?(ko-fi\.com|steadyhq\.com|patreon\.com|buymeacoffee\.com|paypal\.com|paypal\.me)$/.test(u.hostname)
+        || (u.hostname === 'github.com' && /^\/sponsors\//.test(u.pathname)));
+      if (known) {
+        $('support-link').href = u.href;
+        if (typeof d.support.text === 'string' && d.support.text.trim()) $('support-text').textContent = d.support.text.trim().slice(0, 120);
+        $('support').hidden = false;
+      }
+    } catch (e) { /* no support link */ }
     if (!me || !me.ok || !me.version) return; // not installed here, or older than 5.1
     $('installed').hidden = false;
     if (ok && newer(d.latest, me.version)) {
