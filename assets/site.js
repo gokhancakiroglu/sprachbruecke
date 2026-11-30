@@ -167,6 +167,10 @@
       ['das Haus', 'die Häuser', ['die Hausen', 'die Häuser', 'die Hause']],
       ['der Vater', 'die Väter', ['die Väter', 'die Vaters', 'die Vatern']],
       ['das Kind', 'die Kinder', ['die Kinds', 'die Kinden', 'die Kinder']]] },
+    { mode: 'fiil çekimi', items: [
+      ['du ___ (sehen)', 'siehst', ['sehe', 'siehst', 'sieht']],
+      ['er ___ (fahren)', 'fährt', ['fährt', 'fahre', 'fährst']],
+      ['ich ___ (können)', 'kann', ['kannst', 'können', 'kann']]] },
   ];
   function setGameButtons(el, choices, article) {
     const box = el.querySelector('.game-btns');
