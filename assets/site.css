@@ -65,7 +65,8 @@ code { font-size: .92em; background: rgba(127, 127, 127, .16); padding: 1px 6px;
 .btn.primary:hover { filter: brightness(1.05); }
 .btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
 .ink .btn.ghost { color: var(--ink-text); border-color: rgba(232, 238, 246, .45); }
-.btn.heart { background: #fff; color: #C2255C; border-color: #F3C4D4; }
+.btn.heart { background: #FFF6D6; color: #6B4800; border-color: #F2D77A; }
+.ink .btn.heart { background: transparent; color: var(--sub); border-color: rgba(255, 210, 63, .55); }
 .btn.paypal { background: #fff; color: #003087; border-color: #C9D6EE; }
 .support-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .ink .btn.primary, .ink a.btn.primary { color: var(--ink); }
@@ -213,11 +214,11 @@ details p { margin: 10px 0 0; color: var(--muted); }
 #kur .small { color: var(--ink-muted); margin-top: 20px; }
 
 /* ── support ── */
-.support { background: #FFF1F5; }
+.support { background: #FFF8E1; }
 .support .btn.heart { margin-top: 6px; }
 .goal { margin-top: 18px; }
-.goal-bar { height: 10px; border-radius: 6px; background: #F5D0DB; overflow: hidden; }
-.goal-bar span { display: block; height: 100%; width: 0; background: #C2255C; border-radius: 6px; }
+.goal-bar { height: 10px; border-radius: 6px; background: #F6E6B4; overflow: hidden; }
+.goal-bar span { display: block; height: 100%; width: 0; background: #D9A400; border-radius: 6px; }
 .goal p, .thanks p { margin: 6px 0 0; font-size: 15px; }
 .thanks { margin-top: 16px; }
 

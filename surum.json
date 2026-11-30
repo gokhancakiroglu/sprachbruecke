@@ -1,7 +1,7 @@
 {
-  "latest": "5.9.0",
-  "message": "Sprachbrücke 5.9: En zor kelimelerim, oyunda iki yeni tür (haben mi sein mi? ve çoğulu ne?) ve her hafta herkes için aynı bir meydan okuma. Sınav tarihindeki yıl hatası da düzeltildi. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.9.0.zip",
+  "latest": "5.9.1",
+  "message": "Sprachbrücke 5.9.1: En zor kelimelerim, oyunda iki yeni tür (haben mi sein mi? ve çoğulu ne?), haftalık meydan okuma ve yeni Destek ol sayfası: artık PayPal ile de destek olabilirsiniz. Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.9.1.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",

@@ -36,7 +36,7 @@
       $('dl').href = zip;
       $('dl2').href = zip;
     }
-    // "❤️ Destek ol": only a known payment site, over https (same rule as the extension)
+    // "💛 Destek ol": only a known payment site, over https (same rule as the extension)
     try {
       const u = d && d.support && new URL(d.support.url);
       const known = u && u.protocol === 'https:' && (/^(www\.)?(ko-fi\.com|steadyhq\.com|patreon\.com|buymeacoffee\.com|paypal\.com|paypal\.me)$/.test(u.hostname)
