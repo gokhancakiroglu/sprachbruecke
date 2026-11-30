@@ -28,6 +28,7 @@
   <a class="logo" href="#">Sprachbrücke</a>
   <nav aria-label="Sayfa">
     <a href="#nasil">Nasıl çalışır?</a>
+    <a href="#ozellikler">Özellikler</a>
     <a href="#kur">Kurulum</a>
     <a href="#tavsiye">Tavsiye et</a>
   </nav>
@@ -38,14 +39,15 @@
   <section class="hero ink">
     <div class="wrap hero-grid">
       <div class="hero-text">
+        <a class="ribbon" href="#yeni"><b>Yeni 5.9</b> En zor kelimelerim, iki yeni oyun, haftalık meydan okuma</a>
         <h1>YouTube'da Almanca izle, Türkçe altyazıyla anla.</h1>
         <p class="lead">Almanca altyazının hemen altında Türkçesi çıkar. Bir kelimeye tıklayınca o cümledeki anlamı açılır; kaydettiğin kelimeleri sonra kartlarla tekrar edersin.</p>
         <div class="cta">
-          <a id="dl" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.8.1/Sprachbruecke-5.8.1.zip">⬇ Ücretsiz indir</a>
+          <a id="dl" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.9.0/Sprachbruecke-5.9.0.zip">⬇ Ücretsiz indir</a>
           <a class="btn ghost" href="#nasil">▶ Nasıl çalışır?</a>
           <a id="support-top" class="btn heart" href="#destek" hidden>❤️ Destek ol</a>
         </div>
-        <p class="note">Sürüm <span id="ver">5.8.1</span> · Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır. Hesap yok, reklam yok, ücret yok.</p>
+        <p class="note">Sürüm <span id="ver">5.9.0</span> · Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır. Hesap yok, reklam yok, ücret yok.</p>
       </div>
 
       <div class="screen screen-hero" data-scene="hero" role="img" aria-label="Almanca ve Türkçe altyazılı bir video. İmleç bir kelimenin üzerine gelince video duruyor ve kelimenin anlamı açılıyor.">
@@ -168,6 +170,13 @@
           <p>Kaydettiğin kelimeler kartlarla sorulur: anlamı, artikeli, cümlenin boşluğu ya da kendi sesinle söylemen. Hangi kelimenin ne zaman sorulacağını eklenti kendi hesaplar; unuttuklarını daha sık sorar.</p>
         </div>
       </div>
+      <div class="feature" id="yeni">
+        <figure class="shot"><img src="assets/ekran-zor.png" width="888" height="446" loading="lazy" alt="Kelimelerim sayfasında 'En zor kelimelerim' kutusu: en çok unutulan kelimeler, kaç kez unutuldukları ve 'Bunları şimdi çalış' düğmesi."></figure>
+        <div class="feature-text">
+          <h3>En zor kelimelerim <em class="new">yeni</em></h3>
+          <p>Tekrarlarda en çok unuttuğun kelimeler bir listede toplanır; her birinin kaç kez unutulduğu yazar. "Bunları şimdi çalış" ile tekrar zamanlarını beklemeden yalnızca onları çalışırsın.</p>
+        </div>
+      </div>
       <div class="feature">
         <figure class="shot"><img src="assets/ekran-ozet.png" width="888" height="560" loading="lazy" alt="Ayın özeti kartı: yeni kelimeler, tekrarlar, test cevapları ve izleme süresi."></figure>
         <div class="feature-text">
@@ -176,14 +185,22 @@
         </div>
       </div>
       <div class="feature">
-        <div class="screen game" data-scene="game" role="img" aria-label="Artikel oyunu: kelimeler geliyor, doğru artikel seçiliyor, puan artıyor.">
+        <figure class="shot"><img src="assets/ekran-meydan.png" width="888" height="380" loading="lazy" alt="Tekrar sayfasında haftalık meydan okuma kartı: '50 kart tekrar et', 32 / 50 ve ilerleme çubuğu."></figure>
+        <div class="feature-text">
+          <h3>Haftalık meydan okuma <em class="new">yeni</em></h3>
+          <p>Her hafta herkes için aynı bir görev: 50 kart tekrar etmek, 20 yeni kelime kaydetmek, 60 dakika Almanca izlemek gibi. İlerlemen Tekrar sayfasında görünür; bitirince rozetini ve paylaşım görselini alırsın, üst üste kaç hafta bitirdiğin sayılır. Her pazartesi yenisi gelir.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="screen game" data-scene="game" role="img" aria-label="Oyunun üç türü sırayla oynanıyor: der, die, das; haben mi sein mi; çoğulu ne. Doğru cevap seçiliyor, puan artıyor.">
+          <p class="g-mode" aria-hidden="true">der, die, das</p>
           <p class="game-top" aria-hidden="true"><span>⏱ <b class="g-time">0:48</b></span><span>🔥 seri <b class="g-streak">3</b></span><span>puan <b class="g-score">40</b></span></p>
-          <p class="game-word" aria-hidden="true">___ <span class="g-noun">Bahnhof</span></p>
+          <p class="game-word" aria-hidden="true"><span class="g-blank">___ </span><span class="g-noun">Bahnhof</span></p>
           <div class="game-btns" aria-hidden="true"><span class="g-btn" data-a="der">der</span><span class="g-btn" data-a="die">die</span><span class="g-btn" data-a="das">das</span></div>
         </div>
         <div class="feature-text">
-          <h3>Artikel oyunu</h3>
-          <p>60 saniyede olabildiğince çok ismin artikelini bul. Üst üste doğru cevaplar puanı katlar; yanlışların sonunda tekrar kartı olur. Seviyeni seç ya da kendi kelimelerinle oyna.</p>
+          <h3>Oyun: üç tür</h3>
+          <p>60 saniyede olabildiğince çok soruyu bil. <b>der, die, das</b>: ismin artikelini bul. <b>haben mi sein mi?</b> <em class="new">yeni</em>: fiilin geçmiş zamanı (Perfekt) hat ile mi, ist ile mi kurulur? <b>Çoğulu ne?</b> <em class="new">yeni</em>: üç seçenekten doğru çoğulu seç. Üst üste doğru cevaplar puanı katlar, yanlışların tek tıkla Kelimelerim'e eklenir. Seviyeni seç ya da kendi kelimelerinle oyna.</p>
         </div>
       </div>
       <div class="feature">
@@ -227,6 +244,91 @@
     </div>
   </section>
 
+  <section class="paper" id="ozellikler">
+    <div class="wrap">
+      <h2>Hepsi bir arada</h2>
+      <p class="intro">Sprachbrücke'nin bütün özellikleri. Hepsi ücretsiz.</p>
+      <div class="fgroups">
+        <details class="fgroup" open>
+          <summary><h3>Videoda</h3><span class="fcount">15</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">🔤</span><p><b>İki dilde altyazı</b> Almanca altyazının altında Türkçesi; bölünmüş satırlar cümleye birleşir, YouTube'un kendi altyazısı gizlenir.</p></li>
+            <li><span class="fi" aria-hidden="true">⏸</span><p><b>Fareyle durdur</b> Fare altyazıya gelince video durur, çekince devam eder.</p></li>
+            <li><span class="fi" aria-hidden="true">💬</span><p><b>Kelime penceresi</b> Kelimenin üzerinde bekle: kısa anlamı çıkar. Tıkla: o cümledeki anlamı, sözlük anlamı, temel biçimi, çoğulu, seviyesi, dilbilgisi notu ve 🔊 okunuşu.</p></li>
+            <li><span class="fi" aria-hidden="true">📖</span><p><b>Fiil çekimi ve örnekler</b> Kelime penceresinde Vikisözlük'ten fiil çekimi, örnek cümleler ve kelime ailesi.</p></li>
+            <li><span class="fi" aria-hidden="true">🟢</span><p><b>Deyimler</b> Yeşil altı çizili kelimeler bir deyimin parçası; tıklayınca deyimin anlamı da çıkar, deyimi ayrıca kaydedebilirsin.</p></li>
+            <li><span class="fi" aria-hidden="true">🔎</span><p><b>Bilmediğin kelimeler</b> Noktalı çizgi henüz bilmediğin kelimeleri gösterir; "✓ Biliyorum" dediğin bir daha işaretlenmez. İstersen A1 ya da A2 temel kelimeleri bildiğin sayılır.</p></li>
+            <li><span class="fi" aria-hidden="true">🎨</span><p><b>Artikel renkleri</b> İsimlerin önünde mavi der, kırmızı die, yeşil das noktası.</p></li>
+            <li><span class="fi" aria-hidden="true">☆</span><p><b>Kaydet</b> Kelime, cümlesi ve videonun o anıyla birlikte saklanır; kayıtlı kelimeler altyazıda mavi görünür.</p></li>
+            <li><span class="fi" aria-hidden="true">📜</span><p><b>Videonun bütün metni</b> Yan panelde videonun tüm altyazısı akar.</p></li>
+            <li><span class="fi" aria-hidden="true">⏮</span><p><b>Cümle cümle ilerle</b> A önceki, S aynı, D sonraki cümle; R cümleyi tekrar tekrar çalar, E yavaşlatır (0,5× – 0,85×).</p></li>
+            <li><span class="fi" aria-hidden="true">⏯</span><p><b>Otomatik duraklatma</b> Q ile her cümleden sonra video durur; W Türkçe satırı gizler ya da gösterir.</p></li>
+            <li><span class="fi" aria-hidden="true">🎧</span><p><b>Dinleme modu</b> L ile altyazı bulanıklaşır; yalnızca kulağınla anlarsın, takılınca fareyle açarsın.</p></li>
+            <li><span class="fi" aria-hidden="true">✍</span><p><b>Dikte</b> Her cümleden sonra duyduğunu yazarsın; eklenti kelime kelime kontrol eder.</p></li>
+            <li><span class="fi" aria-hidden="true">📝</span><p><b>Video testi</b> O videonun kelimelerinden kısa test: anlam, boşluk doldurma, dikte. Video bitince önerilir.</p></li>
+            <li><span class="fi" aria-hidden="true">📊</span><p><b>"% biliyorsun"</b> Videodaki kelimelerin ne kadarını bildiğini gösterir; izlediğin videoların küçük resimlerinde rozet olarak da çıkar.</p></li>
+          </ul>
+        </details>
+        <details class="fgroup" open>
+          <summary><h3>Kelimeler ve tekrar</h3><span class="fcount">9</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">📚</span><p><b>Kelimelerim</b> Ara, süz (yeni, öğreniliyor, öğrenildi, tekrar zamanı, deyimler), anlamı düzelt, tek tıkla videonun o anına dön.</p></li>
+            <li><span class="fi" aria-hidden="true">🔁</span><p><b>Akıllı tekrar</b> Her kelime, unutmana yakın sorulur: Almancadan Türkçeye, Türkçeden Almancaya ve artikel kartı. Boşluk cevabı gösterir, 1–4 cevabı seçer.</p></li>
+            <li><span class="fi" aria-hidden="true">🖼</span><p><b>Video karesi</b> Kelime kartında, kelimeyi kaydettiğin andaki video karesi görünür.</p></li>
+            <li><span class="fi" aria-hidden="true">🎤</span><p><b>Söyle</b> Kartın cümlesini sesli söylersin; hangi kelimeleri doğru söylediğini gösterir.</p></li>
+            <li><span class="fi" aria-hidden="true">😓</span><p><b>En zor kelimelerim</b> <em class="new">yeni</em> En çok unuttuğun kelimeler; tek tıkla yalnızca onları çalış.</p></li>
+            <li><span class="fi" aria-hidden="true">✅</span><p><b>Bildiğim kelimeler</b> İşaretlediğin kelimelerin listesi; istediğin zaman işareti kaldırırsın.</p></li>
+            <li><span class="fi" aria-hidden="true">📦</span><p><b>Hazır paketler</b> 15 konu paketi ve gündelik Almancanın en sık 22.000 kelimesi, 100'lük paketler halinde (≈A1 – C1).</p></li>
+            <li><span class="fi" aria-hidden="true">📱</span><p><b>Telefonda tekrar</b> Kelimelerini tek bir dosya olarak indir, telefonunda internetsiz çalış.</p></li>
+            <li><span class="fi" aria-hidden="true">📥</span><p><b>Liste ekle, dışa aktar</b> Excel'de hazırladığın bir listeyi ekle; kelimelerini Anki ya da Excel için CSV olarak indir.</p></li>
+          </ul>
+        </details>
+        <details class="fgroup" open>
+          <summary><h3>Oyun ve testler</h3><span class="fcount">5</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">🎮</span><p><b>der, die, das</b> 60 saniyede olabildiğince çok ismin artikelini bul.</p></li>
+            <li><span class="fi" aria-hidden="true">🎮</span><p><b>haben mi sein mi?</b> <em class="new">yeni</em> Fiilin Perfekt'i hat ile mi, ist ile mi kurulur?</p></li>
+            <li><span class="fi" aria-hidden="true">🎮</span><p><b>Çoğulu ne?</b> <em class="new">yeni</em> Üç seçenekten doğru çoğulu seç.</p></li>
+            <li><span class="fi" aria-hidden="true">🏆</span><p><b>Seviye ve rekorlar</b> A1'den C1'e seviye ya da kendi kelimelerin; her türün rekoru ayrı tutulur, yanlışların Kelimelerim'e eklenir.</p></li>
+            <li><span class="fi" aria-hidden="true">🎯</span><p><b>Sınav hazırlığı</b> Sınav seviyeni ve tarihini seç: günlük kelime planı yapılır, sınav kelimeleri tekrarda önce sorulur, videoda kaç sınav kelimesi geçtiği görünür.</p></li>
+          </ul>
+        </details>
+        <details class="fgroup" open>
+          <summary><h3>İlerleme ve motivasyon</h3><span class="fcount">6</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">🔥</span><p><b>Günlük hedef ve seri</b> Tekrar, kayıt, doğru test cevabı ve izleme puan getirir; hedefini tamamladığın günler seri olur.</p></li>
+            <li><span class="fi" aria-hidden="true">🏁</span><p><b>Haftalık meydan okuma</b> <em class="new">yeni</em> Her hafta herkes için aynı görev; bitince rozet ve paylaşım görseli.</p></li>
+            <li><span class="fi" aria-hidden="true">📈</span><p><b>İlerleme sayfası</b> Son 7 gün, toplam izleme, bilinen kelimeler, en zor kelimelerin ve istediğin ayın özeti.</p></li>
+            <li><span class="fi" aria-hidden="true">📅</span><p><b>Ayın özeti</b> Her ayın başında geçen ayın kartı ve paylaşmak için görsel.</p></li>
+            <li><span class="fi" aria-hidden="true">📣</span><p><b>Haftalık görsel</b> Haftanın özetini Instagram ya da WhatsApp için kare resim olarak indir.</p></li>
+            <li><span class="fi" aria-hidden="true">🔔</span><p><b>Hatırlatma</b> Seçtiğin saatte günlük bildirim; tarayıcı simgesinde bekleyen kelime sayısı.</p></li>
+          </ul>
+        </details>
+        <details class="fgroup" open>
+          <summary><h3>Web sayfaları ve siteler</h3><span class="fcount">4</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">📺</span><p><b>ARD, ZDF, 3sat</b> Mediathek'lerde de aynı özellikler; yalnızca Almanya'dan açılan videolarda uyarı verir.</p></li>
+            <li><span class="fi" aria-hidden="true">🎓</span><p><b>Deutsche Welle</b> "Nicos Weg" gibi Almanca derslerinde de çalışır; her ülkeden açılır.</p></li>
+            <li><span class="fi" aria-hidden="true">🌐</span><p><b>Okuma modu</b> Almanca bir web sayfasında kelimeye çift tıkla; seçtiğin metne sağ tıklayıp "anlamına bak" da diyebilirsin.</p></li>
+            <li><span class="fi" aria-hidden="true">🎬</span><p><b>Video önerileri</b> Önerilen videolar ve kanallar, izlediğin videolar, ARD, ZDF ve DW'den başlangıç önerileri.</p></li>
+          </ul>
+        </details>
+        <details class="fgroup" open>
+          <summary><h3>Ayarlar, yedek ve gizlilik</h3><span class="fcount">7</span></summary>
+          <ul class="flist">
+            <li><span class="fi" aria-hidden="true">⚙️</span><p><b>Ayarlar</b> Yazı boyutu, altyazı yüksekliği, yavaş oynatma hızı, çeviri kaynağı (Google ya da YouTube); her özellik ayrı açılıp kapanır.</p></li>
+            <li><span class="fi" aria-hidden="true">🧠</span><p><b>Chrome'un çevirmeni</b> Google Çeviri'ye ulaşılamazsa Chrome'un kendi çevirmeni devreye girer.</p></li>
+            <li><span class="fi" aria-hidden="true">💾</span><p><b>Yedekleme</b> Yedek al, geri yükle ya da her şeyi sil.</p></li>
+            <li><span class="fi" aria-hidden="true">⟳</span><p><b>Tek tıkla güncelleme</b> Yeni sürüm ve duyurular eklentinin içinde görünür; kelimelerin korunur.</p></li>
+            <li><span class="fi" aria-hidden="true">✏️</span><p><b>Anlam düzeltmeleri</b> Yanlış bir anlamı tek tıkla bildir; düzeltmeler herkesin eklentisine gelir.</p></li>
+            <li><span class="fi" aria-hidden="true">💬</span><p><b>Geri bildirim</b> Hata ve öneriler için hazır bir e-posta açılır; göndermeden önce okursun.</p></li>
+            <li><span class="fi" aria-hidden="true">🔒</span><p><b>Gizlilik</b> Hesap yok, izleme yok; kelimelerin ve ilerlemen yalnızca kendi tarayıcında.</p></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="paper" id="sss">
     <div class="wrap narrow">
       <h2>Sık sorulanlar</h2>
@@ -249,7 +351,7 @@
         <li><b>Paketlenmemiş öğe yükle</b>ye bas ve klasörün içindeki <code>sprachbruecke</code> klasörünü seç. Sonra YouTube'da Almanca altyazılı bir video aç.</li>
       </ol>
       <div class="cta">
-        <a id="dl2" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.8.1/Sprachbruecke-5.8.1.zip">⬇ Ücretsiz indir</a>
+        <a id="dl2" class="btn primary" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.9.0/Sprachbruecke-5.9.0.zip">⬇ Ücretsiz indir</a>
         <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
       </div>
       <p class="small">Zaten kurulu mu? Yeni sürüm çıktığında YouTube'daki şeritte ve bu sayfanın üstünde <b>⟳ Tek tıkla güncelle</b> çıkar; kelimelerin korunur.</p>
@@ -261,7 +363,10 @@
     <div class="wrap narrow">
       <h2>Sprachbrücke'ye destek ol</h2>
       <p id="support-text">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak istersen tek seferlik ya da aylık destek olabilirsin.</p>
-      <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
+      <div class="support-btns">
+        <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
+        <a id="support-paypal" class="btn paypal" href="#" target="_blank" rel="noopener" hidden>PayPal ile destek ol</a>
+      </div>
       <div id="goal" class="goal" hidden><div class="goal-bar"><span id="goal-fill"></span></div><p id="goal-text"></p></div>
       <div id="thanks" class="thanks" hidden><p><b>Teşekkürler 💛</b></p><p id="thanks-names"></p></div>
     </div>

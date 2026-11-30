@@ -1,10 +1,11 @@
 {
-  "latest": "5.8.1",
-  "message": "Sprachbrücke 5.8.1: Ayın özeti kartındaki küçük bir görünüm hatası düzeltildi. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.8.1.zip",
+  "latest": "5.9.0",
+  "message": "Sprachbrücke 5.9: En zor kelimelerim, oyunda iki yeni tür (haben mi sein mi? ve çoğulu ne?) ve her hafta herkes için aynı bir meydan okuma. Sınav tarihindeki yıl hatası da düzeltildi. Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.9.0.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
-    "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz."
+    "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",
+    "paypal": "https://www.paypal.me/GokhanCakiroglu"
   },
   "feedback": {
     "email": "gokhancakiroglu@gmail.com"

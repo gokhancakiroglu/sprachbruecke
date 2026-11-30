@@ -21,6 +21,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 72px; }
 body { margin: 0; font: 17px/1.6 var(--face); color: var(--text); background: var(--paper); -webkit-text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 img { max-width: 100%; height: auto; display: block; }
@@ -65,6 +66,8 @@ code { font-size: .92em; background: rgba(127, 127, 127, .16); padding: 1px 6px;
 .btn.ghost { background: transparent; color: inherit; border-color: currentColor; }
 .ink .btn.ghost { color: var(--ink-text); border-color: rgba(232, 238, 246, .45); }
 .btn.heart { background: #fff; color: #C2255C; border-color: #F3C4D4; }
+.btn.paypal { background: #fff; color: #003087; border-color: #C9D6EE; }
+.support-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .ink .btn.primary, .ink a.btn.primary { color: var(--ink); }
 
 /* ── the "screens": a video frame with subtitles; scenes play inside them ── */
@@ -236,3 +239,33 @@ details p { margin: 10px 0 0; color: var(--muted); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ───────── 5.9 ───────── */
+.ribbon { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 210, 63, .55); color: var(--ink-text); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.ink a.ribbon { color: var(--ink-text); }
+.ribbon b { color: var(--sub); }
+.ribbon:hover { background: rgba(255, 210, 63, .1); }
+em.new { font-style: normal; font-size: .7em; font-weight: 800; color: var(--ink); background: var(--sub); padding: 1px 7px; border-radius: 6px; vertical-align: .18em; white-space: nowrap; }
+
+/* the game scene names the mode it is playing */
+.g-mode { margin: 0; font-family: var(--subtitle-face); font-size: clamp(12px, 1.5vw, 15px); color: var(--sub); }
+.g-btn[data-a="x"] { background: #3E4F8C; }
+.game-btns.wide .g-btn { min-width: 0; font-size: clamp(13px, 1.7vw, 18px); padding: 9px 12px; }
+
+/* "Hepsi bir arada": every feature in six groups */
+#ozellikler { border-top: 1px solid var(--line); }
+.fgroups { display: grid; gap: 18px; margin-top: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); align-items: start; }
+.fgroup { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 20px; }
+.fgroup summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; padding: 12px 0; }
+.fgroup summary::-webkit-details-marker { display: none; }
+.fgroup summary h3 { margin: 0; font-size: 19px; }
+.fcount { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.fcount::after { content: " özellik ▾"; }
+.fgroup[open] .fcount::after { content: " özellik ▴"; }
+.fgroup[open] summary { border-bottom: 1px solid var(--line); }
+.flist { list-style: none; margin: 0; padding: 6px 0 10px; }
+.flist li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; }
+.flist .fi { font-size: 19px; line-height: 1.35; text-align: center; }
+.flist p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.flist b { color: var(--text); }

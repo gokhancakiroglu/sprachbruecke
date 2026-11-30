@@ -43,6 +43,14 @@
         || (u.hostname === 'github.com' && /^\/sponsors\//.test(u.pathname)));
       if (known) {
         $('support-link').href = u.href;
+        // 5.9: PayPal as a second button (paypal.me or paypal.com only, https; same rule as the extension)
+        try {
+          const pp = typeof d.support.paypal === 'string' && new URL(d.support.paypal.trim());
+          if (pp && pp.protocol === 'https:' && /^(www\.)?(paypal\.com|paypal\.me)$/.test(pp.hostname)) {
+            $('support-paypal').href = pp.href;
+            $('support-paypal').hidden = false;
+          }
+        } catch (e) { /* no PayPal button */ }
         $('support-top').hidden = false;
         if (typeof d.support.text === 'string' && d.support.text.trim()) $('support-text').textContent = d.support.text.trim().slice(0, 120);
         $('destek').hidden = false;
@@ -149,6 +157,31 @@
     });
   }
 
+  const GAME_ROUNDS = [
+    { mode: 'der, die, das', article: true, items: [['Bahnhof', 'der'], ['Tasche', 'die'], ['Fenster', 'das']] },
+    { mode: 'haben mi sein mi?', items: [
+      ['gehen', 'ist gegangen', ['hat gegangen', 'ist gegangen']],
+      ['machen', 'hat gemacht', ['hat gemacht', 'ist gemacht']],
+      ['bleiben', 'ist geblieben', ['hat geblieben', 'ist geblieben']]] },
+    { mode: 'çoğulu ne?', items: [
+      ['das Haus', 'die Häuser', ['die Hausen', 'die Häuser', 'die Hause']],
+      ['der Vater', 'die Väter', ['die Väter', 'die Vaters', 'die Vatern']],
+      ['das Kind', 'die Kinder', ['die Kinds', 'die Kinden', 'die Kinder']]] },
+  ];
+  function setGameButtons(el, choices, article) {
+    const box = el.querySelector('.game-btns');
+    box.textContent = '';
+    box.classList.toggle('wide', !article);
+    for (const c of choices) {
+      const b = document.createElement('span');
+      b.className = 'g-btn';
+      b.dataset.a = article ? c : 'x';
+      b.dataset.c = c;
+      b.textContent = c;
+      box.append(b);
+    }
+  }
+
   const SCENES = {
     async hero(el, alive) {
       const de = el.querySelector('.sub-de');
@@ -220,25 +253,30 @@
       star.classList.remove('on'); star.textContent = '☆ Kaydet'; count.textContent = '15';
       await sleep(900);
     },
+    // 5.9: the three game modes one after another
     async game(el, alive) {
-      const words = [['Bahnhof', 'der'], ['Tasche', 'die'], ['Fenster', 'das'], ['Zeitung', 'die'], ['Löffel', 'der']];
-      let score = 40;
-      let streak = 3;
-      let time = 48;
-      for (const [noun, art] of words) {
+      for (const round of GAME_ROUNDS) {
         if (!alive()) return;
-        el.querySelector('.g-noun').textContent = noun;
-        await sleep(1000); if (!alive()) return;
-        const b = el.querySelector(`.g-btn[data-a="${art}"]`);
-        b.classList.add('hit');
-        score += streak >= 5 ? 15 : 10; streak += 1; time -= 2;
-        el.querySelector('.g-score').textContent = String(score);
-        el.querySelector('.g-streak').textContent = String(streak);
-        el.querySelector('.g-time').textContent = `0:${String(time).padStart(2, '0')}`;
+        el.querySelector('.g-mode').textContent = round.mode;
+        el.querySelector('.g-blank').hidden = !round.article;
+        let score = 30;
+        let streak = 2;
+        let time = 52;
+        for (const [word, right, choices] of round.items) {
+          if (!alive()) return;
+          setGameButtons(el, choices || ['der', 'die', 'das'], round.article);
+          el.querySelector('.g-noun').textContent = word;
+          await sleep(round.article ? 1000 : 1500); if (!alive()) return;
+          const b = [...el.querySelectorAll('.g-btn')].find((x) => x.dataset.c === right);
+          b.classList.add('hit');
+          score += streak >= 5 ? 15 : 10; streak += 1; time -= 3;
+          el.querySelector('.g-score').textContent = String(score);
+          el.querySelector('.g-streak').textContent = String(streak);
+          el.querySelector('.g-time').textContent = `0:${String(time).padStart(2, '0')}`;
+          await sleep(700);
+        }
         await sleep(600);
-        b.classList.remove('hit');
       }
-      await sleep(900);
     },
     async dict(el, alive) {
       const typed = el.querySelector('.dict-typed');
@@ -284,6 +322,11 @@
     }, { threshold: 0.3 });
     screens.forEach((el) => io.observe(el));
     document.addEventListener('visibilitychange', () => { if (document.hidden) screens.forEach(stop); });
+  }
+
+  // ───────── "hepsi bir arada": the feature groups start closed on phones ─────────
+  if (window.matchMedia('(max-width: 640px)').matches) {
+    document.querySelectorAll('.fgroup[open]').forEach((d) => d.removeAttribute('open'));
   }
 
   // ───────── "kendin dene": the extension's word window on one sentence ─────────
