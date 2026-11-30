@@ -29,6 +29,9 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 22px; }
   .download { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
   .installed { border-color: var(--accent); background: var(--accent-soft); }
+  .btn.heart { background: #d6336c; color: #ffffff; }
+  [hidden] { display: none !important; }
+  .support-card { border-color: #d6336c; }
   button.btn { border: 0; font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; }
   button.btn:disabled { opacity: .6; cursor: default; }
   .btn { display: inline-block; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 18px;
@@ -63,8 +66,16 @@
     <div class="download">
       <a id="dl" class="btn" href="https://github.com/gokhancakiroglu/sprachbruecke/releases/download/v5.3.0/Sprachbruecke-5.3.0.zip">⬇ İndir · sürüm <span id="ver">5.3.0</span></a>
       <a class="btn ghost" href="kurulum.html">Resimli kurulum rehberi</a>
+      <a id="support-top" class="btn heart" href="#" target="_blank" rel="noopener" hidden>❤️ Destek ol</a>
     </div>
     <p class="muted small" style="margin:12px 0 0">Bilgisayarda Chrome, Edge, Brave ve Opera ile çalışır (Windows, Mac, Linux). Telefon ve tablette çalışmaz.</p>
+  </section>
+
+  <!-- shown when surum.json has a support link (5.3) -->
+  <section class="card support-card" id="support" hidden>
+    <h2 style="margin-top:0">❤️ Sprachbrücke'ye destek ol</h2>
+    <p id="support-text" style="margin:0 0 14px">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak isterseniz tek seferlik ya da aylık destek olabilirsiniz.</p>
+    <a id="support-link" class="btn heart" href="#" target="_blank" rel="noopener">❤️ Ko-fi'de destek ol</a>
   </section>
 
   <h2>Neler yapar?</h2>
@@ -82,12 +93,6 @@
     <li><b>Web'de okuma modu</b>Almanca bir haberde kelimeye çift tıklayınca anlamı.</li>
   </ul>
 
-  <!-- shown when surum.json has a support link (5.3) -->
-  <section class="card" id="support" hidden>
-    <h2 style="margin-top:0">❤️ Destek ol</h2>
-    <p id="support-text" style="margin:0 0 14px">Sprachbrücke ücretsiz ve reklamsız. Geliştirilmesine katkıda bulunmak isterseniz tek seferlik ya da aylık destek olabilirsiniz.</p>
-    <a id="support-link" class="btn" href="#" target="_blank" rel="noopener">Destek ol</a>
-  </section>
 
   <h2>Nasıl kurulur?</h2>
   <ol class="steps">
@@ -152,6 +157,8 @@
         || (u.hostname === 'github.com' && /^\/sponsors\//.test(u.pathname)));
       if (known) {
         $('support-link').href = u.href;
+        $('support-top').href = u.href;
+        $('support-top').hidden = false;
         if (typeof d.support.text === 'string' && d.support.text.trim()) $('support-text').textContent = d.support.text.trim().slice(0, 120);
         $('support').hidden = false;
       }
