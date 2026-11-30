@@ -1,7 +1,7 @@
 {
-  "latest": "5.8.0",
-  "message": "Sprachbrücke 5.8: artık Deutsche Welle'nin Almanca derslerinde (\"Nicos Weg\", her ülkeden açılır) ve 3sat'ta da çalışıyor. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.8.0.zip",
+  "latest": "5.8.1",
+  "message": "Sprachbrücke 5.8.1: Ayın özeti kartındaki küçük bir görünüm hatası düzeltildi. Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-5.8.1.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz."
