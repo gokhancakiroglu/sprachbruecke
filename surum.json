@@ -1,7 +1,7 @@
 {
-  "latest": "6.1.1",
-  "message": "Sprachbrücke 6.1.1: fiil çekimi oyununda iki anlamlı fiillerde (schaffen, übersetzen …) yanlış cevabın doğru sayılması ve birkaç küçük hata düzeltildi. 6.1'in yenilikleri: kartlarda resim, tam fiil çekimi, sitede oyun. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.1.1.zip",
+  "latest": "6.2.0",
+  "message": "Sprachbrücke 6.2: iki yeni oyun. \"Cümleyi kur\" ile Almanca cümleyi doğru sıraya dizin, \"Dinle ve seç\" ile duyduğunuz kelimeyi benzerleri arasından bulun. İkisi sitedeki oyunda da var. Tek tıkla güncelleyebilirsiniz.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.2.0.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",
@@ -10,5 +10,5 @@
   "feedback": {
     "email": "gokhancakiroglu@gmail.com"
   },
-  "at": "2026-11-30"
+  "at": "2026-12-01"
 }

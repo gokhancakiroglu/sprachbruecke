@@ -13,8 +13,26 @@
     hilfsverb: 'Fiilin geçmiş zamanı (Perfekt) hat ile mi, ist ile mi kurulur?',
     plural: 'İsmin doğru çoğulunu seç.',
     cekim: 'Fiilin doğru çekimini seç: ich, du, er/sie/es, wir, ihr, sie/Sie.',
+    cumle: 'Türkçesine bakarak Almanca cümleyi kur: kelimelere sırayla dokun. İlk kelime yerinde. 10 cümle, süre yok; hatasız cümle 10, hatalı cümle 5 puan.',
+    dinle: 'Duyduğun kelimenin doğru yazılışını seç. 🔊 ya da Boşluk tuşu tekrar okutur.',
   };
-  const state = { mode: 'artikel', level: 'A1', tense: 'pres', round: null, word: null, endsAt: 0, timer: 0, locked: false, challenge: null };
+  // 6.2: the device's German voice for "Dinle ve seç" (and 🔊 at the end of a sentence)
+  // the device's own voice first: it speaks on the device; an online voice (Google) gets the text
+  const germanVoice = () => {
+    try { const de = speechSynthesis.getVoices().filter((v) => /^de/i.test(v.lang || '')); return de.find((v) => v.localService) || de[0] || null; } catch (e) { return null; }
+  };
+  function speak(text, rate = 0.85) {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = rate;
+      const v = germanVoice();
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { /* no speech here */ }
+  }
+  const state = { mode: 'artikel', level: 'A1', tense: 'pres', round: null, sround: null, used: new Set(), word: null, endsAt: 0, timer: 0, locked: false, challenge: null };
 
   const el = (tag, props, ...kids) => {
     const e = document.createElement(tag);
@@ -42,7 +60,10 @@
     $('level').value = state.level;
     $('tense').value = state.tense;
     $('tense-wrap').hidden = state.mode !== 'cekim';
-    $('how').textContent = `${HOW[state.mode]} 60 saniye; üst üste doğrular daha çok puan getirir (5'ten sonra ×1,5, 10'dan sonra ×2).`;
+    $('how').textContent = state.mode === 'cumle' ? HOW.cumle : `${HOW[state.mode]} 60 saniye; üst üste doğrular daha çok puan getirir (5'ten sonra ×1,5, 10'dan sonra ×2).`;
+    const noVoice = state.mode === 'dinle' && !germanVoice();
+    $('voice-note').hidden = !noVoice;
+    $('go').disabled = noVoice;
     const best = readBest();
     $('best').textContent = best ? `Bu tarayıcıdaki en iyi puanın: ${best}` : '';
     const c = state.challenge;
@@ -54,7 +75,12 @@
   function start() {
     const pool = O.items(DATA, G, state.mode, state.level, state.tense, Math.random);
     if (!pool.length) return;
+    if (state.mode === 'cumle') { startSentences(pool); return; }
+    if (state.mode === 'dinle' && !germanVoice()) return;
+    $('time').parentElement.hidden = false;
+    $('sec').hidden = false;
     state.round = G.newRound(pool);
+    state.round.mode = state.mode;
     state.endsAt = Date.now() + SECONDS * 1000;
     state.locked = false;
     clearInterval(state.timer);
@@ -78,8 +104,16 @@
     state.word = w;
     $('score').textContent = `${r.score} puan`;
     $('combo').textContent = r.combo >= 2 ? `🔥 ${r.combo} seri` : '';
-    $('word').textContent = w.choices ? w.prompt : w.noun;
-    $('tr').textContent = w.tr || '';
+    $('word').className = 'play-word';
+    $('word').textContent = '';
+    if (state.round.mode === 'dinle') { // 6.2: the word is heard, not shown
+      $('word').append(el('button', { class: 'btn ghost listen-btn', type: 'button', onclick: () => speak(w.say, 0.8) }, '🔊 Tekrar dinle'));
+      $('tr').textContent = 'Duyduğun kelimeyi seç';
+      setTimeout(() => { if (state.word === w) speak(w.say); }, 150);
+    } else {
+      $('word').textContent = w.choices ? w.prompt : w.noun;
+      $('tr').textContent = w.tr || '';
+    }
     $('fb').textContent = '';
     $('fb').className = 'play-fb';
     const btns = $('btns');
@@ -99,10 +133,15 @@
     }
     const fb = $('fb');
     state.locked = true;
+    const heard = state.word.info ? `${state.word.info} — ${state.word.tr}` : ''; // 6.2: the meaning after the answer
     if (res.ok) {
-      fb.textContent = `+${res.points}`;
+      fb.textContent = heard ? `+${res.points} · ${heard}` : `+${res.points}`;
       fb.className = 'play-fb ok';
-      setTimeout(() => { state.locked = false; if (state.round) next(); }, 280);
+      setTimeout(() => { state.locked = false; if (state.round) next(); }, heard ? 900 : 280);
+    } else if (heard) {
+      fb.textContent = `${res.correct} · ${heard}`;
+      fb.className = 'play-fb bad';
+      setTimeout(() => { state.locked = false; if (state.round) next(); }, 1800);
     } else {
       fb.textContent = state.word.choices ? `${state.word.prompt} → ${res.correct}` : `${res.correct} ${state.word.noun}`;
       fb.className = 'play-fb bad';
@@ -110,15 +149,87 @@
     }
   }
 
+  // ───── 6.2: "Cümleyi kur": tap the words in order, 10 sentences, no timer ─────
+  function startSentences(items) {
+    clearInterval(state.timer);
+    state.round = null;
+    state.sround = G.sentenceRound(items, Math.random, 10);
+    state.used = new Set();
+    state.locked = false;
+    $('time').parentElement.hidden = true;
+    $('sec').hidden = true;
+    show('play');
+    renderSentence();
+  }
+
+  function renderSentence(done) {
+    const r = state.sround;
+    const it = done ? done.item : r.items[r.idx];
+    $('score').textContent = `${r.score} puan`;
+    $('combo').textContent = `${Math.min(r.idx + (done ? 0 : 1), r.items.length)} / ${r.items.length}`;
+    $('tr').textContent = it.tr;
+    const line = $('word');
+    line.className = `play-word sentence${done ? ' done' : ''}`;
+    line.textContent = '';
+    const shown = done ? it.words : it.words.slice(0, r.pos);
+    shown.forEach((w, i) => line.append(el('span', { class: i === 0 ? 'sw first' : 'sw' }, w)));
+    for (let k = done ? it.words.length : r.pos; k < it.words.length; k++) line.append(el('span', { class: 'sw gap' }, '___'));
+    line.append(el('span', { class: 'send' }, it.end));
+    const btns = $('btns');
+    btns.textContent = '';
+    btns.className = 'play-btns tiles';
+    if (!done) {
+      it.tiles.filter((t) => !state.used.has(t)).forEach((t, i) => btns.append(el('button', {
+        class: 'play-btn', type: 'button', lang: 'de', onclick: (ev) => tap(t, ev.currentTarget),
+      }, t.w, el('small', null, String(i + 1)))));
+    }
+    $('fb').textContent = done ? `✓ +${done.points}` : '';
+    $('fb').className = `play-fb${done ? ' ok' : ''}`;
+  }
+
+  function tap(t, btn) {
+    const r = state.sround;
+    if (!r || r.done || state.locked) return;
+    const it = r.items[r.idx];
+    const res = G.tapWord(r, t.w);
+    if (!res) return;
+    if (!res.ok) {
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      $('fb').textContent = '✗ Bu kelime şimdi değil';
+      $('fb').className = 'play-fb bad';
+      return;
+    }
+    state.used.add(t);
+    if (!res.complete) { renderSentence(); return; }
+    state.locked = true;
+    renderSentence({ item: it, points: res.points });
+    speak(it.say, 0.9);
+    setTimeout(() => {
+      state.locked = false;
+      state.used = new Set();
+      if (res.done) end(); else renderSentence();
+    }, 2000);
+  }
+
   function end() {
     clearInterval(state.timer);
+    if (state.sround) { // 6.2: the sentence round
+      const r = state.sround;
+      state.sround = null;
+      const total = r.right + r.wrong;
+      state.round = { sentenceSummary: { score: r.score, right: r.right, wrong: r.wrong, accuracy: total ? Math.round((r.right / total) * 100) : 0, bestCombo: 0, mistakes: r.mistakes } };
+    }
     if (!state.round) return;
-    const s = G.summary(state.round);
+    const sentences = !!state.round.sentenceSummary;
+    const s = sentences ? state.round.sentenceSummary : G.summary(state.round);
     state.round = null;
     const best = readBest();
     if (s.score > best) writeBest(s.score);
     $('end-title').textContent = s.score > best && s.score > 0 ? `🏆 Yeni rekor: ${s.score} puan!` : `${s.score} puan`;
-    $('end-line').textContent = `${s.right} doğru · ${s.wrong} yanlış · %${s.accuracy} isabet · en uzun seri ${s.bestCombo}`;
+    $('end-line').textContent = sentences ? `${s.right} cümle hatasız · ${s.wrong} cümle hatalı · %${s.accuracy} hatasız`
+      : `${s.right} doğru · ${s.wrong} yanlış · %${s.accuracy} isabet · en uzun seri ${s.bestCombo}`;
     const c = state.challenge;
     const same = c && c.mode === state.mode && c.level === state.level && (c.mode !== 'cekim' || c.tense === state.tense);
     $('beat').hidden = !same;
@@ -127,6 +238,10 @@
     const list = $('mistakes');
     list.textContent = '';
     for (const w of s.mistakes) {
+      if (w.kind === 'sentence' || w.info) { // 6.2
+        list.append(el('li', null, el('b', { lang: 'de' }, w.kind === 'sentence' ? w.say : w.info), w.tr ? ` — ${w.tr}` : ''));
+        continue;
+      }
       list.append(w.choices
         ? el('li', null, el('b', { lang: 'de' }, w.prompt), ' → ', el('span', { lang: 'de' }, w.correct), w.tr ? ` — ${w.tr}` : '')
         : el('li', null, el('b', { class: `art-${w.article}`, lang: 'de' }, w.article), ` ${w.noun}`, w.tr ? ` — ${w.tr}` : ''));
@@ -156,7 +271,16 @@
   }
 
   document.addEventListener('keydown', (e) => {
-    if (!state.round || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (state.sround && !state.locked) { // 6.2: the number of a tile
+      const r = state.sround;
+      const left = r.items[r.idx].tiles.filter((t) => !state.used.has(t));
+      const n = Number(e.key) - 1;
+      if (Number.isInteger(n) && n >= 0 && n < left.length) { e.preventDefault(); tap(left[n], $('btns').children[n]); }
+      return;
+    }
+    if (!state.round) return;
+    if (state.round.mode === 'dinle' && e.code === 'Space' && state.word) { e.preventDefault(); speak(state.word.say, 0.8); return; }
     const list = choicesOf(state.word);
     const i = Number(e.key) - 1;
     if (Number.isInteger(i) && i >= 0 && i < list.length) { e.preventDefault(); pick(list[i]); }
@@ -165,6 +289,7 @@
   $('go').addEventListener('click', start);
   $('again').addEventListener('click', start);
   $('menu').addEventListener('click', renderStart);
+  try { speechSynthesis.addEventListener('voiceschanged', () => { if (!state.round && !state.sround && !$('start').hidden) renderStart(); }); } catch (e) { /* no speech */ }
   $('level').addEventListener('change', () => { state.level = $('level').value; renderStart(); });
   $('tense').addEventListener('change', () => { state.tense = $('tense').value; renderStart(); });
 

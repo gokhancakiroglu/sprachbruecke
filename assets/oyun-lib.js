@@ -8,7 +8,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, () => {
   'use strict';
 
-  const MODES = Object.freeze({ artikel: 'der, die, das', hilfsverb: 'haben mi sein mi?', plural: 'çoğulu ne?', cekim: 'fiil çekimi' });
+  const MODES = Object.freeze({ artikel: 'der, die, das', hilfsverb: 'haben mi sein mi?', plural: 'çoğulu ne?', cekim: 'fiil çekimi', cumle: 'cümleyi kur', dinle: 'dinle ve seç' });
   const LEVELS = Object.freeze({ A1: 800, A2: 2000 });
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -54,6 +54,12 @@
     });
     let list = [];
     if (mode === 'artikel') list = (data.nouns || []).map(([article, noun, tr, rank]) => ({ noun, article, tr, rank }));
+    else if (mode === 'cumle') list = G.sentenceItems((data.sentences || []).map(([rank, de, tr]) => ({ rank, de, tr })), rng); // 6.2
+    else if (mode === 'dinle') { // 6.2
+      const lw = [];
+      const listen = (data.listen || []).map(([rank, de, tr, near]) => { lw[rank] = { de, tr }; return { rank, near: String(near).split(',') }; });
+      list = G.listenItems(listen, lw, rng);
+    }
     else if (mode === 'hilfsverb') list = G.auxItems(verbs, words);
     else if (mode === 'cekim') list = G.conjItems(verbs, words, rng, tense === 'past' ? 'past' : 'pres');
     else if (mode === 'plural') {

@@ -277,7 +277,7 @@ em.new { font-style: normal; font-size: .7em; font-weight: 800; color: var(--ink
 .challenge-note { background: rgba(255, 210, 63, .14); border: 1px solid rgba(255, 210, 63, .55); color: var(--ink-text); border-radius: 12px; padding: 12px 16px; font-weight: 600; }
 .play-card { background: var(--ink-2); border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--radius); padding: 22px; margin-top: 18px; }
 .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-@media (min-width: 640px) { .modes { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .modes { grid-template-columns: repeat(3, 1fr); } }
 .mode-btn { font: 700 16px/1.2 var(--face); min-height: 52px; padding: 10px; border-radius: 12px; border: 2px solid rgba(232, 238, 246, .3); background: transparent; color: var(--ink-text); cursor: pointer; }
 .mode-btn[aria-pressed="true"] { background: var(--sub); border-color: var(--sub); color: var(--ink); }
 .opts { display: flex; flex-wrap: wrap; gap: 14px; margin: 16px 0 6px; }
@@ -313,3 +313,17 @@ em.new { font-style: normal; font-size: .7em; font-weight: 800; color: var(--ink
 .cta-card { margin-top: 22px; padding: 16px; border-radius: 12px; background: rgba(255, 255, 255, .06); }
 .cta-card p { color: var(--ink-text); }
 .oyun-note { margin-top: 22px; color: var(--ink-muted); }
+
+/* 6.2: "Cümleyi kur" and "Dinle ve seç" on the game page */
+.play-word.sentence { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; font-size: clamp(22px, 5vw, 30px); }
+.play-word .sw.first { color: var(--sub); }
+.play-word .sw.gap { color: var(--ink-muted); font-weight: 400; }
+.play-word .send { margin-left: -8px; }
+.play-word.done { color: #5BD58F; }
+.play-btns.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.play-btns.tiles .play-btn { min-width: 0; min-height: 56px; padding: 10px 16px 6px; font-size: 20px; background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); }
+.play-btn.shake { animation: sb-shake .35s; border-color: #FF8A8F; }
+@keyframes sb-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.listen-btn { font-size: 22px; }
+.voice-note { color: #FF8A8F; }
+@media (prefers-reduced-motion: reduce) { .play-btn.shake { animation: none; } }

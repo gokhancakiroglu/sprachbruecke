@@ -110,7 +110,7 @@
 
   // ───── 5.9: two more modes from src/wordforms.js ─────
   // Item: { id, prompt, tr, choices, correct, rank, save: { de, tr } }; tr comes from src/common.js by rank.
-  const MODES = Object.freeze(['artikel', 'hilfsverb', 'plural', 'cekim']);
+  const MODES = Object.freeze(['artikel', 'hilfsverb', 'plural', 'cekim', 'cumle', 'dinle']);
   const trOf = (words, rank) => String((Array.isArray(words) && words[rank] && words[rank].tr) || '');
 
   // "haben mi sein mi?": gehen → "hat gegangen" / "ist gegangen"
@@ -282,7 +282,7 @@
   // best scores per mode and word source; 5.8 kept one flat object for the article game
   function normalizeBest(best) {
     const b = best && typeof best === 'object' ? best : {};
-    const out = { artikel: {}, hilfsverb: {}, plural: {}, cekim: {} };
+    const out = { artikel: {}, hilfsverb: {}, plural: {}, cekim: {}, cumle: {}, dinle: {} };
     for (const [k, v] of Object.entries(b)) {
       if (Number.isFinite(v)) out.artikel[k] = v;
       else if (MODES.includes(k) && v && typeof v === 'object') Object.assign(out[k], v);
@@ -290,8 +290,100 @@
     return out;
   }
 
+  // ───── 6.2: "Cümleyi kur" ─────
+  // A sentence of 4–9 plain words (a comma may follow a word) ending in . ! or ?; the first word stays in
+  // place as a start and keeps only one right order where German allows two ("Morgen gehe ich" / "Ich gehe morgen").
+  const SENTENCE_WORD = /^\p{L}+(-\p{L}+)?,?$/u;
+  function splitSentence(de) {
+    const m = /^(.*\S)\s*([.!?])$/.exec(String(de || '').trim());
+    if (!m) return null;
+    const words = m[1].split(/\s+/);
+    if (words.length < 4 || words.length > 9 || !words.every((w) => SENTENCE_WORD.test(w))) return null;
+    if (words.some((w) => rude(w.replace(/,$/, '')))) return null;
+    return { words, end: m[2] };
+  }
+
+  // pairs: [{ rank, de, tr }] → items with the words after the first as shuffled tiles ({ w, i })
+  function sentenceItems(pairs, rng = Math.random) {
+    const out = [];
+    for (const p of Array.isArray(pairs) ? pairs : []) {
+      const sp = p && splitSentence(p.de);
+      if (!sp) continue;
+      const rest = sp.words.slice(1).map((w, k) => ({ w, i: k + 1 }));
+      let tiles = shuffle(rest, rng);
+      for (let k = 0; k < 5 && tiles.every((t, j) => t.w === rest[j].w); k++) tiles = shuffle(rest, rng);
+      if (tiles.every((t, j) => t.w === rest[j].w)) tiles = rest.slice(1).concat(rest[0]); // never already in order
+      out.push({ id: p.de, kind: 'sentence', tr: String(p.tr || ''), words: sp.words, end: sp.end, tiles, rank: Number(p.rank) || 0, say: p.de });
+    }
+    return out;
+  }
+
+  // a round of n sentences: tap the words in order; a sentence without a wrong tap is worth 10, else 5
+  function sentenceRound(items, rng = Math.random, n = 10) {
+    const list = Array.isArray(items) ? items : [];
+    const picked = shuffle(list, rng).slice(0, n);
+    return { items: picked, idx: 0, pos: 1, cur: 0, score: 0, right: 0, wrong: 0, errors: 0, mistakes: [], done: !picked.length };
+  }
+
+  // → null when the round is over; { ok:false } for a wrong word; { ok:true } or, at the sentence's end,
+  // { ok:true, complete:true, points, done }. A word that appears twice is right wherever it is next.
+  function tapWord(round, word) {
+    if (!round || round.done) return null;
+    const it = round.items[round.idx];
+    if (word !== it.words[round.pos]) {
+      round.cur += 1;
+      round.errors += 1;
+      return { ok: false, expected: it.words[round.pos] };
+    }
+    round.pos += 1;
+    if (round.pos < it.words.length) return { ok: true };
+    const points = round.cur ? 5 : 10;
+    round.score += points;
+    if (round.cur) { round.wrong += 1; round.mistakes.push(it); } else round.right += 1;
+    round.idx += 1;
+    round.pos = 1;
+    round.cur = 0;
+    round.done = round.idx >= round.items.length;
+    return { ok: true, complete: true, points, done: round.done };
+  }
+
+  // the learner's saved video sentences that have a Turkish line (the "Kelimelerim" source)
+  function sentencesFromVocab(vocab) {
+    const seen = new Set();
+    const out = [];
+    for (const e of Array.isArray(vocab) ? vocab : []) {
+      if (!e || !e.sentence || !e.sentenceTr) continue;
+      let de = String(e.sentence).trim().replace(/\s+/g, ' ');
+      if (!/[.!?]$/.test(de)) de += '.';
+      if (seen.has(de) || !splitSentence(de)) continue;
+      seen.add(de);
+      out.push({ rank: 0, de, tr: String(e.sentenceTr).trim() });
+    }
+    return out;
+  }
+
+  // ───── 6.2: "Dinle ve seç" ─────
+  // listen: [{ rank, near }] (src/listen.js); words: src/common.js WORDS. The word is said aloud; the choices
+  // are the word and two of its look-alikes; info ("die Bank") and tr are shown after the answer.
+  function listenItems(listen, words, rng = Math.random) {
+    const out = [];
+    for (const x of Array.isArray(listen) ? listen : []) {
+      const w = Array.isArray(words) && words[x.rank];
+      if (!w || !Array.isArray(x.near) || x.near.length < 2) continue;
+      const m = /^(?:der|die|das) (\S+)$/.exec(w.de);
+      const word = m ? m[1] : w.de;
+      if (rude(word)) continue;
+      const two = shuffle(x.near, rng).slice(0, 2);
+      out.push({
+        id: word, prompt: '🔊', say: word, info: w.de, tr: String(w.tr || ''), choices: shuffle([word, ...two], rng), correct: word,
+        rank: x.rank, save: { de: w.de, tr: String(w.tr || '') },
+      });
+    }
+    return out;
+  }
+
   return {
-    ARTICLES, MODES, nouns, nounsFromVocab, levelPool, newRound, nextWord, answer, summary, saveBest,
-    auxItems, umlaut, pluralChoices, pluralItems, byRank, inVocab, normalizeBest, conjItems, conjugate,
+    ARTICLES, MODES, sentenceItems, sentenceRound, tapWord, sentencesFromVocab, listenItems, nouns, nounsFromVocab, levelPool, newRound, nextWord, answer, summary, saveBest,
+    auxItems, umlaut, pluralChoices, pluralItems, byRank, inVocab, normalizeBest, conjItems, conjugate, rude,
   };
 });
