@@ -1,16 +1,12 @@
-# Sprachbrücke by Gökhan Çakıroğlu
+# Sprachbrücke → Wortfänger
 
-YouTube'da Almanca + Türkçe çift altyazı, kelimeye tıklayınca anlam, artikel renkleri, Türkçe dilbilgisi notları, dikte ve kelime tekrarı sunan ücretsiz Chrome eklentisi.
+**Sprachbrücke'nin yeni adı Wortfänger.** Site ve yeni sürümler artık burada:
+https://gokhancakiroglu.github.io/wortfaenger/ (depo: https://github.com/gokhancakiroglu/wortfaenger)
 
-**İndirme ve kurulum:** https://gokhancakiroglu.github.io/sprachbruecke/
+Bu depo yalnızca geçiş için duruyor:
 
-Bu depo eklentinin indirme sayfasıdır:
-
-- `index.html` – indirme sayfası
-- `kurulum.html` – resimli kurulum rehberi
-- `Sprachbruecke-<sürüm>.zip` – eklenti paketi (eklentinin "Tek tıkla güncelle"si buradan indirir)
-- GitHub sürümleri (`v<sürüm>`): aynı zip; sitedeki **İndir** düğmesi buraya bağlanır, GitHub indirmeleri sayar
-- `istatistik.html` – indirme sayıları (GitHub'dan okunur)
-- `surum.json` – eklentinin yeni sürümü, önerilen videoları ve kelime listelerini buradan okur (değiştirmek için projedeki `duyuru/duyuru-hazirla.html`)
+- Sayfalar (`index.html`, `kurulum.html`, `oyun.html`, `istatistik.html`, `impressum.html`, `datenschutz.html`) yeni sitedeki aynı sayfaya yönlendirir; adresteki `#…` korunur (eski meydan okuma bağlantıları çalışır).
+- `surum.json` 5.1–6.2 sürümlerine 6.2.1 ara güncellemesini duyurur. `Sprachbruecke-6.2.1.zip` eklentiyi yeni adrese bağlar; ardından Wortfänger 7.0 tek tıkla gelir. Kelimeler ve ayarlar korunur.
+- Eski zip'ler ve GitHub sürümleri (indirme sayılarıyla) yerinde kalır.
 
 Hazırlayan: [Gökhan Çakıroğlu](https://www.youtube.com/@gokhancakiroglu)

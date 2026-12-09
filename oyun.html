@@ -3,96 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Almanca oyunu: der, die, das ve fazlası – Sprachbrücke</title>
-<meta name="description" content="Ücretsiz Almanca oyunu: der, die, das; haben mi sein mi?; çoğulu ne?; fiil çekimi; cümleyi kur; dinle ve seç. Telefonda da oynanır. Puanını paylaş, arkadaşına meydan oku.">
-<link rel="canonical" href="https://gokhancakiroglu.github.io/sprachbruecke/oyun.html">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="Sprachbrücke">
-<meta property="og:url" content="https://gokhancakiroglu.github.io/sprachbruecke/oyun.html">
-<meta property="og:title" content="Almanca oyunu: der, die, das – bana meydan okur musun?">
-<meta property="og:description" content="Artikel, haben/sein, çoğul, fiil çekimi, cümle kurma ve dinleme. Ücretsiz, kayıt yok.">
-<meta property="og:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://gokhancakiroglu.github.io/sprachbruecke/assets/og.png">
-<meta name="theme-color" content="#0E1A2B">
-<link rel="stylesheet" href="assets/site.css">
+<title>Sprachbrücke artık Wortfänger</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gokhancakiroglu.github.io/wortfaenger/oyun.html">
+<!-- 7.0: Sprachbrücke was renamed Wortfänger; this address only forwards (query and #hash kept) -->
+<script>location.replace('https://gokhancakiroglu.github.io/wortfaenger/oyun.html' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="1; url=https://gokhancakiroglu.github.io/wortfaenger/oyun.html">
+<style>
+  :root { --bg: #f6f5f1; --fg: #1d1d1b; --muted: #62625c; --link: #0b5cad; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141412; --fg: #ecebe6; --muted: #a3a29a; --link: #8ab4f8; } }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--fg); font: 17px/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 20px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 14px; }
+  a { color: var(--link); }
+  .go { display: inline-block; margin: 8px 0 18px; font-weight: 700; }
+  .muted { color: var(--muted); font-size: 15px; }
+</style>
 </head>
-<body class="oyun-page">
-
-<header class="top">
-  <a class="logo" href="./">Sprachbrücke</a>
-  <nav aria-label="Sayfa">
-    <a href="./#nasil">Eklenti nasıl çalışır?</a>
-    <a href="./#kur">Kurulum</a>
-  </nav>
-</header>
-
-<main class="ink oyun">
-  <div class="wrap narrow">
-    <h1>Almanca oyunu</h1>
-    <p class="lead">60 saniyede olabildiğince çok soruyu bil. Telefonda da oynanır; kayıt yok.</p>
-
-    <p class="challenge-note" id="challenge" hidden></p>
-
-    <section class="play-card" id="start" aria-label="Oyunu seç">
-      <div class="modes" role="group" aria-label="Oyun türü" id="modes"></div>
-      <div class="opts">
-        <label>Seviye <select id="level"><option value="A1">A1</option><option value="A2">A2</option></select></label>
-        <label id="tense-wrap" hidden>Zaman <select id="tense"><option value="pres">Şimdiki zaman</option><option value="past">Geçmiş zaman</option></select></label>
-      </div>
-      <p class="how" id="how"></p>
-      <p class="voice-note" id="voice-note" hidden>Bu cihazda Almanca ses bulunamadı. Telefonda dil ayarlarına Almanca ses ekleyin ya da bilgisayarda Google Chrome'u kullanın.</p>
-      <button class="btn primary big-btn" id="go" type="button">▶ Başla</button>
-      <p class="best" id="best"></p>
-    </section>
-
-    <section class="play-card" id="play" hidden aria-live="polite">
-      <div class="play-top"><span id="score">0 puan</span><span id="combo"></span><span id="sec">60 sn</span></div>
-      <div class="play-time"><span id="time"></span></div>
-      <p class="play-word" id="word" lang="de"></p>
-      <p class="play-tr" id="tr"></p>
-      <div class="play-btns" id="btns"></div>
-      <p class="play-fb" id="fb" role="status"></p>
-    </section>
-
-    <section class="play-card" id="end" hidden>
-      <h2 id="end-title"></h2>
-      <p id="end-line"></p>
-      <p class="beat" id="beat" hidden></p>
-      <div class="share-row">
-        <p><b>Arkadaşına meydan oku</b></p>
-        <div class="share-btns" id="share"></div>
-        <p class="small muted" id="copied" role="status"></p>
-      </div>
-      <details class="mistakes" id="mistakes-box" hidden><summary>Yanlış bildiklerin</summary><ul id="mistakes"></ul></details>
-      <div class="end-btns">
-        <button class="btn primary" id="again" type="button">↻ Tekrar oyna</button>
-        <button class="btn ghost" id="menu" type="button">Başka tür seç</button>
-      </div>
-      <div class="cta-card">
-        <p><b>Bu oyun Sprachbrücke'nin bir parçası.</b> Ücretsiz Chrome eklentisi YouTube, ARD, ZDF ve DW videolarında Almanca altyazının altına Türkçesini yazar; bilmediğin kelimeleri kaydeder, kartlarla tekrar ettirir. Eklenti bilgisayarda (Chrome, Edge, Brave, Opera) çalışır.</p>
-        <a class="btn primary" id="dl" href="./#kur">⬇ Eklentiyi ücretsiz indir</a>
-      </div>
-    </section>
-
-    <p class="small muted oyun-note">Kelimeler: gündelik Almancanın en sık kelimeleri (A1 ≈ ilk 800, A2 ≈ ilk 2000), anlamlar ve biçimler Vikisözlük'ten; cümleler ve çevirileri <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> gönüllülerinden (CC BY 2.0 FR). "Dinle ve seç" cihazın Almanca sesini kullanır (önce cihazın kendi sesi; yoksa tarayıcının çevrim içi sesi, o zaman kelime ses servisine gider). Puanın yalnızca bu tarayıcıda saklanır; paylaşım bağlantısında yalnızca puan, tür ve seviye vardır.</p>
-  </div>
+<body>
+<main>
+  <h1>Sprachbrücke artık Wortfänger</h1>
+  <p>Eklentinin yeni adı <b>Wortfänger</b> ve site yeni adrese taşındı. Birazdan oraya geçiyorsunuz.</p>
+  <a class="go" href="https://gokhancakiroglu.github.io/wortfaenger/oyun.html">Yeni sayfaya git: gokhancakiroglu.github.io/wortfaenger/oyun.html</a>
+  <p class="muted">Sprachbrücke kuruluysa yeniden kurmayın: eklentideki <b>⟳ Tek tıkla güncelle</b> düğmesine basın. Kelimeleriniz ve ayarlarınız olduğu gibi kalır.</p>
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p>Hazırlayan: <a href="https://www.youtube.com/@gokhancakiroglu" target="_blank" rel="noopener">Gökhan Çakıroğlu (YouTube)</a>.</p>
-    <p><a href="./">Ana sayfa</a> · <a href="kurulum.html">Kurulum rehberi</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a></p>
-  </div>
-</footer>
-
-<script src="assets/share.js"></script>
-<script src="assets/sb-game.js"></script>
-<script src="assets/oyun-veri.js"></script>
-<script src="assets/oyun-lib.js"></script>
-<script src="assets/oyun.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
-  "latest": "6.2.0",
-  "message": "Sprachbrücke 6.2: iki yeni oyun. \"Cümleyi kur\" ile Almanca cümleyi doğru sıraya dizin, \"Dinle ve seç\" ile duyduğunuz kelimeyi benzerleri arasından bulun. İkisi sitedeki oyunda da var. Tek tıkla güncelleyebilirsiniz.",
-  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.2.0.zip",
+  "latest": "6.2.1",
+  "message": "Sprachbrücke'nin adı Wortfänger oluyor. Bu ara güncelleme eklentinizi yeni adrese bağlar; hemen ardından Wortfänger 7.0'ı tek tıkla alırsınız. Kelimeleriniz ve ayarlarınız olduğu gibi kalır.",
+  "url": "https://gokhancakiroglu.github.io/sprachbruecke/Sprachbruecke-6.2.1.zip",
   "support": {
     "url": "https://ko-fi.com/gokhanc",
     "text": "Sprachbrücke ücretsiz ve reklamsız. Beğendiyseniz tek seferlik ya da aylık destek olabilirsiniz.",
@@ -10,5 +10,5 @@
   "feedback": {
     "email": "gokhancakiroglu@gmail.com"
   },
-  "at": "2026-12-01"
+  "at": "2026-12-09"
 }

@@ -3,73 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprachbrücke artık Wortfänger</title>
 <meta name="robots" content="noindex">
-<title>Sprachbrücke indirme sayıları</title>
+<link rel="canonical" href="https://gokhancakiroglu.github.io/wortfaenger/istatistik.html">
+<!-- 7.0: Sprachbrücke was renamed Wortfänger; this address only forwards (query and #hash kept) -->
+<script>location.replace('https://gokhancakiroglu.github.io/wortfaenger/istatistik.html' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="1; url=https://gokhancakiroglu.github.io/wortfaenger/istatistik.html">
 <style>
-  :root {
-    --bg: #f6f5f1; --surface: #ffffff; --fg: #1d1d1b; --muted: #62625c; --line: #e2e0d8;
-    --accent: #b37400; --accent-soft: #fdf1d6; --link: #0b5cad;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141412; --surface: #1f1f1c; --fg: #ecebe6; --muted: #a3a29a; --line: #34332d;
-      --accent: #ffc94d; --accent-soft: #3a2f12; --link: #8ab4f8;
-    }
-  }
-  * { box-sizing: border-box; }
+  :root { --bg: #f6f5f1; --fg: #1d1d1b; --muted: #62625c; --link: #0b5cad; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141412; --fg: #ecebe6; --muted: #a3a29a; --link: #8ab4f8; } }
   html { background: var(--bg); }
   body { margin: 0; color: var(--fg); font: 17px/1.6 "Segoe UI", Roboto, system-ui, Arial, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 20px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 14px; }
   a { color: var(--link); }
-  h1 { font-size: 28px; margin: 0 0 6px; }
-  .muted { color: var(--muted); }
-  .small { font-size: 14px; }
-  .total { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 16px; padding: 18px 20px; margin: 22px 0; }
-  .total b { display: block; font-size: 40px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); }
-  th { border-top: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
-  td.n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .go { display: inline-block; margin: 8px 0 18px; font-weight: 700; }
+  .muted { color: var(--muted); font-size: 15px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Sprachbrücke indirme sayıları</h1>
-  <p class="muted">Sitedeki <b>İndir</b> düğmesiyle yapılan indirmeler (GitHub sayar). Eklentinin içinden yapılan "Tek tıkla güncelle" indirmeleri buraya girmez; kimin indirdiği bilinmez.</p>
-  <div class="total" id="total" hidden><span class="muted small">Toplam indirme</span><b id="sum">–</b></div>
-  <table id="table" hidden>
-    <thead><tr><th>Sürüm</th><th>Yayın tarihi</th><th style="text-align:right">İndirme</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <p id="msg" class="muted">Sayılar yükleniyor…</p>
-  <p class="muted small">Kaynak: <a href="https://github.com/gokhancakiroglu/sprachbruecke/releases" target="_blank" rel="noopener">GitHub sürümleri</a>. GitHub sayıları birkaç dakika gecikmeli gösterebilir.</p>
+  <h1>Sprachbrücke artık Wortfänger</h1>
+  <p>Eklentinin yeni adı <b>Wortfänger</b> ve site yeni adrese taşındı. Birazdan oraya geçiyorsunuz.</p>
+  <a class="go" href="https://gokhancakiroglu.github.io/wortfaenger/istatistik.html">Yeni sayfaya git: gokhancakiroglu.github.io/wortfaenger/istatistik.html</a>
+  <p class="muted">Sprachbrücke kuruluysa yeniden kurmayın: eklentideki <b>⟳ Tek tıkla güncelle</b> düğmesine basın. Kelimeleriniz ve ayarlarınız olduğu gibi kalır.</p>
 </main>
-<script>
-(() => {
-  'use strict';
-  const $ = (id) => document.getElementById(id);
-  const num = (n) => Number(n).toLocaleString('tr-TR');
-  fetch('https://api.github.com/repos/gokhancakiroglu/sprachbruecke/releases?per_page=100', { cache: 'no-store' })
-    .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-    .then((releases) => {
-      let sum = 0;
-      for (const rel of releases) {
-        const zips = (rel.assets || []).filter((a) => /\.zip$/i.test(a.name));
-        const count = zips.reduce((n, a) => n + (Number(a.download_count) || 0), 0);
-        sum += count;
-        const tr = document.createElement('tr');
-        const cells = [rel.name || rel.tag_name, rel.published_at ? new Date(rel.published_at).toLocaleDateString('tr-TR') : '', num(count)];
-        cells.forEach((text, i) => { const td = document.createElement('td'); td.textContent = text; if (i === 2) td.className = 'n'; tr.append(td); });
-        $('rows').append(tr);
-      }
-      $('sum').textContent = num(sum);
-      $('total').hidden = false;
-      $('table').hidden = !releases.length;
-      $('msg').textContent = releases.length ? `Güncelleme: ${new Date().toLocaleString('tr-TR')}` : 'Henüz yayınlanmış sürüm yok.';
-    })
-    .catch(() => { $('msg').textContent = 'GitHub\'a ulaşılamadı ya da saatlik sorgu sınırı doldu. Biraz sonra yeniden deneyin.'; });
-})();
-</script>
 </body>
 </html>
